@@ -2558,3 +2558,18 @@ as the C does, so its first line runs on the first pulse. Not yet:
 scheduling mob `think` on the wheel, the periodic pulse blocks (zone
 save/reset, affect pulse, special rooms, tic), output and prompts
 (connection layer). Tests: tests/test_engine.py (3); 87 pass.
+
+### Movement and posture commands (2026-11-22, pr-be, uncommitted)
+
+commands/movement.py: north/n, east/e, south/s, west/w, up/u, down/d,
+ne, se, sw, nw, enter, leave, go, flee, follow, stand, sit, rest, sleep,
+wake, pray, all parsers over the existing Character methods (`go`,
+`enter`, `leave`, `run`, `flee`, `follow_command`, `stand`, `sit`,
+`rest`, `sleep`, `wake`, `pray`). It registers first so the one-letter
+words are the directions. command.py: `priority` and `flush` on a
+command; `Character.queue_input` is a heapq by (priority, arrival), the
+behaviour of queue.c write_to_pq: the line's command is found on
+arrival, a flushing command (flee 100) drops everything of lower
+priority; `queued_lines` shows the order; `take_turn` pops the head.
+Sam: use Python's priority queue, not a hand-rolled insert. Tests:
+tests/test_movement_commands.py (5); 92 pass.

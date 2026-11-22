@@ -12,9 +12,9 @@
     "semantic_hash": "d279b78c3ad179842d08496f79dbcb4d"
   },
   "SUMMARY.md": {
-    "mtime": 1794695076.4225488,
-    "seen": 1794695096.1553056,
-    "ast_hash": "241b132d318a3c6e41302ced2ba8a32c",
+    "mtime": 1795377148.1627448,
+    "seen": 1795377235.614174,
+    "ast_hash": "78f0505e7178a7414775dd29c1af8d8b",
     "semantic_hash": ""
   },
   "transcript.md": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/classes.py": {
-    "mtime": 1794694838.3400574,
-    "seen": 1794695096.1473036,
-    "ast_hash": "45f41a8818d77c512ace87c5f752de15",
+    "mtime": 1795377148.1595552,
+    "seen": 1795377235.6087093,
+    "ast_hash": "364aab09d5dae8303f60bc2bbccb3867",
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/clock.py": {
@@ -2688,15 +2688,15 @@
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/command.py": {
-    "mtime": 1794597220.1984124,
-    "seen": 1794597339.2932768,
-    "ast_hash": "4aea4090e4d143d3b200962bf3e72119",
+    "mtime": 1795369457.3071413,
+    "seen": 1795369621.0445185,
+    "ast_hash": "ed61f4c81481bed0d8e030a399006878",
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/commands/__init__.py": {
-    "mtime": 1794603303.6743777,
-    "seen": 1794603611.025765,
-    "ast_hash": "ec5ef3c210784f6b97824a142f707a8a",
+    "mtime": 1795369457.3205166,
+    "seen": 1795369621.0445197,
+    "ast_hash": "3df4ffb0a24c707db2644e31a227fbb0",
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/commands/things.py": {
@@ -2739,6 +2739,18 @@
     "mtime": 1794695023.9478707,
     "seen": 1794695096.152513,
     "ast_hash": "a0456feec4873d282491cdf7b22005d0",
+    "semantic_hash": ""
+  },
+  "pr-be/src/pr_be/commands/movement.py": {
+    "mtime": 1795369457.319694,
+    "seen": 1795369621.04455,
+    "ast_hash": "71e59ea46153f70980754da17ddb8bbb",
+    "semantic_hash": ""
+  },
+  "pr-be/tests/test_movement_commands.py": {
+    "mtime": 1795377148.1616716,
+    "seen": 1795377235.6114273,
+    "ast_hash": "5849f05725d65035b6ee03ef5b0700c1",
     "semantic_hash": ""
   }
 }
