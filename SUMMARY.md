@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-11-13 (put and give in pr-be, uncommitted; graphify rebuilt over pr-be and src; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-11-22 (account passwords in the database and checked in pr-be, uncommitted; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2573,3 +2573,29 @@ arrival, a flushing command (flee 100) drops everything of lower
 priority; `queued_lines` shows the order; `take_turn` pops the head.
 Sam: use Python's priority queue, not a hand-rolled insert. Tests:
 tests/test_movement_commands.py (5); 92 pass.
+
+### Account passwords: in the database, checked at login (2026-11-22, pr-be, uncommitted)
+
+The database had no password hashes: the JSONL was extracted without
+`--include-secrets`, which strips `pw` from players and accounts. Sam:
+they should never have been missing; the goal is players logging in with
+their current credentials. In the C the login password is the account's
+(nanny.c), DES crypt salted with the account name, first ten characters
+kept; a character's own `pw` is only for transfers between accounts.
+
+`pr-be/tools/load_account_passwords.py` re-reads the accounts with
+secrets from the newest Backups/players_*.tar.gz (the extractor in
+py_json, reached by path) and sets `pw` alone on each Account document
+by `source`. Run 2026-11-22 from players_2026-09-30.tar.gz: 279 of 279
+updated. No hash is written anywhere but the database.
+
+`pr_be/passwords.py`: `des_crypt` from passlib's pure-Python des_crypt
+(Python 3.14 has no crypt module; Sam: no direct dependence on the
+system libcrypt, a Python module is more portable; checked against the
+textbook vector), `matches_des` (the C's strncmp of ten),
+`hash_password`/`matches_hash` (scrypt, stdlib, `scrypt$salt$hash`).
+`Account.check_password(typed)`: the scrypt form when present, else the
+DES form; a DES match calls `set_password`, which stores the scrypt form,
+clears `pw` and saves, so each account moves to the new scheme at its
+owner's first login. `Account.password_hash` is the new field.
+Tests: tests/test_passwords.py (3); 95 pass.
