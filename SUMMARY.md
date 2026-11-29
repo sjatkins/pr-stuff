@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-11-22 (account passwords in the database and checked in pr-be, uncommitted; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-11-23 (connection layer in pr-be, uncommitted; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2599,3 +2599,45 @@ DES form; a DES match calls `set_password`, which stores the scrypt form,
 clears `pw` and saves, so each account moves to the new scheme at its
 owner's first login. `Account.password_hash` is the new field.
 Tests: tests/test_passwords.py (3); 95 pass.
+
+### The connection layer (2026-11-23, pr-be, uncommitted)
+
+The first slice: an existing player logs in with their current password
+and plays. `pr_be/server.py` (asyncio listener, the pulse at 100 Hz;
+`uv run python -m pr_be.server --port 4000 --lib ../live/lib`),
+`pr_be/connection.py` (`Connection`: telnet stripped, lines to the login
+state or `queue_input`, `send`/`flush` with colours and prompt, `page`
+as comm.c show_string, `close` as close_socket), `pr_be/terminal.py`
+(the `#{...}` tags against live/lib/termcap, `render`, `strip_colour`),
+`pr_be/prompt.py` (make_prompt in full without MXP; the uncoloured `%h`
+shows `((shield))hit` whenever alive, as the C does), `pr_be/login.py`
+(nanny for an existing account: banner, name, password, reconnect,
+terminal, welcome, menu, character choice, lockout, enter; the
+unported menu letters answer the C's "Currently disabled for
+debugging."). Player: `_connection`, `is_connected` (no longer always
+True: a test player shows `[link dead]`), `tell` writes to the
+connection, `attach`, `lose_link`, `reconnect`, `load_room`,
+`enter_game`. Account: `characters()`, `missing_info()`. Engine:
+`players` is everyone in the game, `connections`, `enter`/`leave`, the
+pulse flushes connections. combat.py: the LOAD_ROOM constants.
+docs/connection.org (in the README index) lists what is not yet there.
+Smoke-tested against the real database on a local port: banner, unknown
+account, illegal name, empty line closes. Tests:
+tests/test_connection.py (7); conftest has `character_of`; 102 pass.
+
+### Mail is the player's own (2026-11-23, pr-be, uncommitted)
+
+Sam: mail belongs with the player, a Mail class with instances; it does
+not land in the hands unasked; the room has no part in it; no new verb.
+`Mail` now has `to` (was `character`, alias kept), `sender`, `text`
+(the C's From/To/Date header stays as the first lines), `sent`,
+`received` (None while unread), `header()`. Player: `mail()`,
+`unread_mail()`, `list_mail()`, `read_mail(n)`, `delete_mail(n)`,
+`send_mail(note, name)` (do_mail's checks and words; the note is used
+up; a recipient in the game hears the daemon at once). On entry, only
+when letters wait, the player alone hears "A mail daemon runs up to you
+and tells you you have mail." commands/mail.py: `mail` lists, `mail
+read N`, `mail delete N`, `mail <note> <player>`. tools/migrate_mail.py
+run 2026-11-23: 4 of 4 records migrated (sender from the From line,
+sent None, unread). `write` waits for the string editor. Tests:
+tests/test_mail.py (2); 104 pass.
