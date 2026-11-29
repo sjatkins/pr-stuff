@@ -12,9 +12,9 @@
     "semantic_hash": "d279b78c3ad179842d08496f79dbcb4d"
   },
   "SUMMARY.md": {
-    "mtime": 1795465000.2924266,
-    "seen": 1795465028.3938825,
-    "ast_hash": "6bc69c63d320550d9e2eaeb4037b0907",
+    "mtime": 1795984604.496196,
+    "seen": 1795984630.2534654,
+    "ast_hash": "bf6736687397ec76a026b150649ec076",
     "semantic_hash": ""
   },
   "transcript.md": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/classes.py": {
-    "mtime": 1795468472.4099743,
-    "seen": 1795468629.9527671,
-    "ast_hash": "7bf4eb293efe6a47a767149a86a50bc9",
+    "mtime": 1795984254.6289134,
+    "seen": 1795984630.247816,
+    "ast_hash": "bf8b53e1c2baeba368519c0923e19443",
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/clock.py": {
@@ -2772,9 +2772,9 @@
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/connection.py": {
-    "mtime": 1795464349.4463415,
-    "seen": 1795465028.3839357,
-    "ast_hash": "7a33eda27abe9b5e692fb378a70200c2",
+    "mtime": 1795984244.1354775,
+    "seen": 1795984630.2479267,
+    "ast_hash": "920e88a0311845ed6e2c14a495ea1b60",
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/login.py": {
@@ -2808,15 +2808,15 @@
     "semantic_hash": ""
   },
   "pr-be/src/pr_be/commands/mail.py": {
-    "mtime": 1795468484.1438684,
-    "seen": 1795468629.9528363,
-    "ast_hash": "15c6a4701d878c3d70281df4d566c472",
+    "mtime": 1795984273.9723427,
+    "seen": 1795984630.2478983,
+    "ast_hash": "358e07ec253b785a37989892dbda542c",
     "semantic_hash": ""
   },
   "pr-be/tests/test_mail.py": {
-    "mtime": 1795468514.5915487,
-    "seen": 1795468629.9555016,
-    "ast_hash": "008f790fb1cd7b27bd5155b9b54e75e4",
+    "mtime": 1795984286.0408719,
+    "seen": 1795984630.2506118,
+    "ast_hash": "88ba993640757ad2e5b52eef3cede618",
     "semantic_hash": ""
   },
   "pr-be/tools/migrate_mail.py": {

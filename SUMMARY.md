@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-11-23 (connection layer in pr-be, uncommitted; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-11-29 (writing on a note in pr-be, uncommitted; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2639,5 +2639,18 @@ when letters wait, the player alone hears "A mail daemon runs up to you
 and tells you you have mail." commands/mail.py: `mail` lists, `mail
 read N`, `mail delete N`, `mail <note> <player>`. tools/migrate_mail.py
 run 2026-11-23: 4 of 4 records migrated (sender from the From line,
-sent None, unread). `write` waits for the string editor. Tests:
-tests/test_mail.py (2); 104 pass.
+sent None, unread). Tests: tests/test_mail.py (2); 104 pass.
+
+### Writing on a note (2026-11-29, pr-be, uncommitted)
+
+The C's "string editor" is only a capture: lines appended until one
+ending in '@', a limit, a callback (modify.c string_add). Now
+`Connection.capture(limit, then)`, with the `] ` prompt and the C's
+writing flag (`PlayerFlag.veg`) on the player meanwhile; "String too
+long -- Trucated." past the limit. `Player.write_on(note)` says "Ok..
+go ahead and write.. end the note with a @.", the room sees "$n begins
+to jot down a note." (kept at Sam's word), and the text lands in
+`note.action`. commands/mail.py `write` (do_write's checks and words:
+the note, a named pen or any pen carried, nothing written already).
+Board posts, replies, descriptions and plans will reuse the capture;
+boards wait for item specials. Tests: one more in test_mail.py; 105 pass.
