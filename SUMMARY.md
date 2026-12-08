@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-11-30 (object cache built in pr-be, uncommitted; player affect-bit data fixed in the db; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-07 (pr-be: classes.py split into layered modules with characters.py and utils.py, spell helpers onto Spell; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2700,6 +2700,58 @@ Fixed with three targeted `update_many` on the live db; all 697 players
 load. Smoke against the real db: room 3000 (46 people) loads in 124 ms
 into 632 entries, a second load is the same object. 110 pass. Next:
 quit and the save points as the cache's first lifecycle callers.
+
+### Spell helpers onto Spell (2026-12-07, pr-be, uncommitted)
+
+Sam: the 22 loose functions at the top of spells/spells.py were all part
+of a spell's action on its targets, so they belong on Spell. Moved as
+methods (static where they take no spell): `stat_spell_amount`, `crit`,
+`three`, `restore`, `cleric_purity`, `heal_shield` (the receiver is the
+spell whose power share applies: `self` or `FaithHealSpell()`),
+`shield_chance`, `breath`, `area`, `weapon_spell_scale`, `arrive`,
+`summon`, `tame`, `charm_hours`, `replica_names`, `mirror_names`,
+`create_monster`, `WORLDZONES`. The pronoun trio is gone in favour of
+`combat.pronouns` (imported lazily in each cast that uses it: combat and
+classes import each other at module level). The vnum lookups are on the
+meta context: `kind_by_vnum`, `mob_kind`, `item_kind` (FakeStore's
+`_Meta` too). 240 call sites rewritten; no outside module imported the
+helpers. Also found: an uncommitted IDE edit in combat.py added a
+top-level `from pr_be.classes import Character` for type hints, which
+made every cold import of pr_be a circular-import failure; the import
+now sits under `TYPE_CHECKING`, the hints kept. 110 pass.
+
+### classes.py split into layers (2026-12-07, pr-be)
+
+Sam: classes.py should be broken up so `Character` can be imported and
+used as a type anywhere; a `characters.py` holding Character, Player,
+Mob. Done by a script that cut classes.py, combat.py and mob.py at
+class boundaries; every code line landed in one new file, only import
+lines were rewritten. Layers, each importing only from those above:
+names → rules (combat's constants, stat tables, REMORT, BodyPart, dice,
+pronouns) → model (the base classes and embedded records) → effects →
+combat (the sink and messages) → characters (Character, Player, Mob and
+the mob kind bases, PlayerTimes, Kill, Mail, ItemSetAbility,
+RemortBonus) → rooms (Room, Exit) → accounts → world (Zone, Race, Clan,
+Sector, CharacterClass, ItemSet, Shop, Storage, the tables). The two
+reverse edges stay inside method bodies: Character's combat methods
+import the sink lazily; rooms reaches Character through `_character()`
+and accounts imports Player in the one method that loads one. combat's
+`resolve_damage(attacker: Character, target: Character)` hints are
+under TYPE_CHECKING, the standard form for a type from a module that
+imports you. classes.py and mob.py are deleted; all 323 import sites in
+src, tests and tools (201 files, mostly the generated kind files) point
+at the new homes. Every module imports cold in any order. docs/README.org
+has the layer table; class-hierarchy.org and combat.org repointed.
+110 pass.
+
+Then Sam: a `utils.py` for helpers like `_hash_string` that belong to no
+category. Added, importing nothing from the game: `hash_string`,
+`isname`, `split_count`, `find_item`, `extra_description` (utils.c,
+handler.c, look.c), public names. Taken out of characters.py; the
+command modules import them from utils. The item-shaped look.c helpers
+(`_two_handed`, `_length`, `_wear_word`, `_condition_number`,
+`_char_condition`, the wear-slot and liquid-colour tables) stay in
+characters.py for now. 110 pass.
 
 ### Absolute imports (2026-12-07, pr-be be316e6)
 
