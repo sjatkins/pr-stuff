@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-11-29 (writing on a note in pr-be, uncommitted; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-11-30 (object cache built in pr-be, uncommitted; player affect-bit data fixed in the db; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2654,3 +2654,49 @@ to jot down a note." (kept at Sam's word), and the text lands in
 the note, a named pen or any pen carried, nothing written already).
 Board posts, replies, descriptions and plans will reuse the capture;
 boards wait for item specials. Tests: one more in test_mail.py; 105 pass.
+
+### Design: the object cache (2026-11-30, pr-be, uncommitted, not built)
+
+Found while discussing quit and save points: `store.load` queries on
+every call and returns a fresh object each time, so two lookups of a
+player are two objects; only location rows write through; field changes
+reach Mongo only on an explicit `save`. The fake store hides this. Sam
+had been waiting for more coverage to raise it. Agreed design in
+docs/cache.org: one dict id → entry (object, state new/clean/modified,
+`initial` dump for the compare at write time, recency node, pending rows,
+role maps) inside the Store; active players, their rooms and contents
+pinned and ejected at lifecycle moments (quit, death, room emptied) with
+"write if new or modified" on the way out; everything else in a bounded
+`OrderedDict` LRU with the same rule; Room/Character load eagerly with
+their rows and related objects in two queries; `find` resolves ids
+through the cache; `relate`/`unrelate`/`relocate` keep signatures and
+record added/removed rows so writes can be deferred to save points later
+(`write_through` on to start; decide on measurements). Open: the recency
+bound, mobs outside the 115 saveable zones, when to turn write-through
+off. Next: build it, then quit and the save points on top.
+
+### The object cache, built (2026-11-30, pr-be, uncommitted)
+
+pr_be/cache.py (`Entry`, `Cache`) and the Store over it (see
+docs/cache.org "Built"): one object per id, eager loading of a Room or
+Character with its rows and related objects, role maps answering
+`related`, write if new or modified on `flush`/`evict`/overflow,
+`relate`/`unrelate` patching maps and writing or logging
+(`write_through` on). `Located.relocate` now goes through
+unrelate/relate. FakeStore has the entry points as no-ops. mongomock is
+a dev dependency for tests/test_cache.py (5). The travel test defined its
+own `BrassKey` with an invented class_id; the real Store's class table
+(reflection over every PersistentObject subclass, keyed by name and id)
+refuses it as a duplicate of the real kind in items/key.py. Never seen
+before because no test built a Store. Fixed by using the game's own
+BrassKey (Midgard 3301) in the test, not by inventing another name; a
+test should use a real kind where one fits.
+
+Data fix 2026-11-30: 684 Player documents had `remort_bonus` in
+`affected_by` and `bit38` in effects, 330 had `bit39`, from the 11-11
+rename of affect bits 38/39 (the loader wants the labels
+`remort-bonus`/`cacaodemon`); those players could not be loaded at all.
+Fixed with three targeted `update_many` on the live db; all 697 players
+load. Smoke against the real db: room 3000 (46 people) loads in 124 ms
+into 632 entries, a second load is the same object. 110 pass. Next:
+quit and the save points as the cache's first lifecycle callers.
