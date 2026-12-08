@@ -2700,3 +2700,9 @@ Fixed with three targeted `update_many` on the live db; all 697 players
 load. Smoke against the real db: room 3000 (46 people) loads in 124 ms
 into 632 entries, a second load is the same object. 110 pass. Next:
 quit and the save points as the cache's first lifecycle callers.
+
+### Absolute imports (2026-12-07, pr-be be316e6)
+
+Sam: `from pr_be.x import`, never `from .x import`; the standard form and
+Sam's own habit. All 361 relative imports in 22 files converted, none
+left; a module can now run as a script. Convention saved in memory.
