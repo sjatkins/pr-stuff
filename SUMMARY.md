@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-07 (pr-be: classes.py split into layered modules with characters.py and utils.py, spell helpers onto Spell; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-09 (pr-be: number/dice in utils, spell descriptions as a field, monster summoning by kind; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -1862,7 +1862,7 @@ same shell or sudo (ptrace scope 1 here).
 (cabarius/pr f22f1145); the 2026-10-27 20:50 UTC auto reboot had no
 record of who set it. Not yet deployed to production.
 
-### Spells, skills and class specs (2026-10-30, pr-be, uncommitted)
+### Spells, skills and class specs (2026-10-30, pr-be)
 
 Decided with Sam: a spell is a kind (class) with definition and, in time,
 behaviour; `pr_be/spell.py` has `Ability` (name, beats, min_position,
@@ -1943,7 +1943,7 @@ enums.org (names.py vocabularies, flags, Element), persistence.org
 (documents, ids, collections, store, tools, rules). The older
 role-considerations.org and commands.org stay as the working documents.
 
-### Combat: the attack family as Character methods (2026-10-31, pr-be, uncommitted)
+### Combat: the attack family as Character methods (2026-10-31, pr-be)
 
 Discussion first: the C has three layers (command, one blow, the damage
 sink). Sam: the general part lives in Character, subclasses add their
@@ -1978,7 +1978,7 @@ methods folded in. Verified with an in-memory fake store (scratchpad) and
 read-only loads of real player/mob docs. Noted: the Mob base class's
 collection `Mob` shares its name with the prototype artifact collection.
 
-### Renames: PRModel -> Model, apply location -> applies_to (2026-11-01, pr-be, uncommitted)
+### Renames: PRModel -> Model, apply location -> applies_to (2026-11-01, pr-be)
 
 Sam, after the pulse-affect walkthrough: PRModel is just the pydantic
 base for records embedded in another document, so it is now `Model`
@@ -2024,7 +2024,7 @@ rebuilt from the record on load; expired ones end quietly. Live stats:
 paired increments through one `adjust`, caps applied on read, so no
 rebuild-from-scratch. Migration of the stored lists sketched. Not built.
 
-### Clock and Effect built (2026-11-05, pr-be, uncommitted)
+### Clock and Effect built (2026-11-05, pr-be)
 
 `src/pr_be/clock.py`: the wheel (6,000 slots) plus far list, (cycle,
 slot) times, `seconds()` from an epoch so tests drive time;
@@ -2042,7 +2042,7 @@ tests/test_clock.py (5), tests/test_effects.py (8), all passing under
 `uv run pytest`. Combat still writes the old affect records; the switch
 and the data migration are next, dry-run first.
 
-### Combat on Effects; affect records migrated (2026-11-05, pr-be, uncommitted)
+### Combat on Effects; affect records migrated (2026-11-05, pr-be)
 
 The combat methods now land `Effect`s and use `Character.cooldowns`
 (combo points, stun/confuse, the bleeds with finishing spell, garrote,
@@ -2060,7 +2060,7 @@ Player and Mob. `names.Condition` gained `double_weapon_spell` (301).
 Tests 13/13; combat smoke test passes; migrated players load and
 `wake_effects` reschedules them.
 
-### Equipment through adjust; recompute (2026-11-05, pr-be, uncommitted)
+### Equipment through adjust; recompute (2026-11-05, pr-be)
 
 `wear`/`remove` apply and take back an item's applies (obj-file names
 via `names.APPLY_BY_FIELD_NAME`, socket gems' applies), its
@@ -2085,7 +2085,7 @@ after the saves (most of the rest). Sam: run the fix. `check_stats.py
 saved the players; the report is now clean: 697 players, 0 differing.
 `bonuses` (the applies without a field) is now stored on every player.
 
-### Resistances (2026-11-09, pr-be, uncommitted)
+### Resistances (2026-11-09, pr-be)
 
 `resist_damage` implemented: combat.py `element_of`, `stroke_flag`,
 `resistance_check`, `adjusted_resistance_damage`, `resist_elemental`,
@@ -2104,7 +2104,7 @@ categories), so no regeneration; `Element.water` added. Races: only 1 of
 54 has resist data; players store no base resistances (the C computes
 them). Tests: tests/test_resistances.py (6); 23 total passing.
 
-### Damage messages (2026-11-09, pr-be, uncommitted)
+### Damage messages (2026-11-09, pr-be)
 
 `damage_message` implemented in combat.py: `act()` (comm.c's $-codes with
 sex pronouns and "you" for the viewer), `tell_three`, `weapon_message`
@@ -2115,7 +2115,7 @@ DamageMessage records by attack number, hit/miss/die/god, yellow wrap,
 verbatim for the output layer. Tests: tests/test_messages.py (5); 28
 passing.
 
-### The first spells (2026-11-09, pr-be, uncommitted)
+### The first spells (2026-11-09, pr-be)
 
 18 `cast` methods written by hand into spells/spells.py (fireball,
 lightning bolt, burning hands, chill touch, magic missile, acid blast,
@@ -2133,7 +2133,7 @@ resistance). `Element` moved to names.py (import cycle). gen_spells.py
 refuses to overwrite hand-written casts without --force. Tests:
 tests/test_spells.py (7); 35 passing.
 
-### Mob.choose_attack (2026-11-11, pr-be, uncommitted)
+### Mob.choose_attack (2026-11-11, pr-be)
 
 fight.c mob_attack ported: `Mob.magic_use()` (the `caster` field; 40 for
 the assassinate-fifteen class hack), two rolls, a random pick from the
@@ -2155,7 +2155,7 @@ the rest of the zone (`Room.zone_people`), and the debug-flag variants
 message, the roll against the check on a resist, the percentage that
 landed. Test added; 40 passing.
 
-### All spells, batch 1: the protection spells (2026-11-11, pr-be, uncommitted)
+### All spells, batch 1: the protection spells (2026-11-11, pr-be)
 
 Sam: all spells first, then travel and movement. Inventory of the 240
 kinds without a cast: 209 have a C function (8,008 lines, dispel magic
@@ -2173,7 +2173,7 @@ happen." cases). `Spell.power_share` (calc_spell_power for buffs). The
 REMORT and REMORT_ADVANCED tables corrected to the C's numbers and the
 generator's Advanced-kind numbering. 48 of 258 spells cast. Tests 41.
 
-### All spells, batch 2: the damage spells (2026-11-11, pr-be, uncommitted)
+### All spells, batch 2: the damage spells (2026-11-11, pr-be)
 
 magic_dam.c: 26 casts (shocking grasp, colour spray, shriek, mage fire,
 full harm, true word, ice lance, freeze, fire bolt, thors lightning (a
@@ -2184,7 +2184,7 @@ corrosive spray, squeezed porcupine, thrown fire, thanosis word of
 fire/cold (take `power=`, the C's second argument; cast_spell does not
 pass extra words yet)), with their wrappers' lines. 74 of 258 cast.
 
-### All spells, batch 3: magic.c (2026-11-11, pr-be, uncommitted)
+### All spells, batch 3: magic.c (2026-11-11, pr-be)
 
 magic.c: 73 casts (energy drain, dispel evil, blindness, clone, control
 weather, create food, cure blind/light/serious/critical, curse, dispel
@@ -2224,7 +2224,7 @@ person follows + silence/sleep/scry, vampiric touch + vigorize. 47 pass.
 Next: magic2.c (24), magic_area.c (19), magic_obj.c (11), magic_relo.c
 (10), spells1/2/3.c (17), DispelMagic; then travel and movement.
 
-### All spells, batch 4: magic2.c (2026-11-11, pr-be, uncommitted)
+### All spells, batch 4: magic2.c (2026-11-11, pr-be)
 
 magic2.c: 24 casts (mana, second wind, refresh, dispel good, turn, remove
 paralysis, succor (a ScrollOfRecall), weakness, ineptitude, water
@@ -2249,7 +2249,7 @@ left). conftest `_Classes` iterates for the vnum lookup.
 Tests: tests/test_spells_magic2.py (4): dispel magic strips with lines,
 paralyze + weakness, replicate + familiar, refresh. 51 pass.
 
-### All spells, batch 5: magic_area.c (2026-11-11, pr-be, uncommitted)
+### All spells, batch 5: magic_area.c (2026-11-11, pr-be)
 
 magic_area.c: 19 casts (nova (the rooms next door too, through
 `Room.exits()`), firestorm, ice storm, cone of cold, chain lightning
@@ -2293,7 +2293,7 @@ account sbtester left in local live/lib. Pre-existing bug found: an
 unchecked fopen in `save_acct` segfaults the server when
 `account/<letter>/` is missing.
 
-### All spells, batch 6: magic_obj.c, magic_relo.c, the wrapper-only kinds (2026-11-11, pr-be, uncommitted)
+### All spells, batch 6: magic_obj.c, magic_relo.c, the wrapper-only kinds (2026-11-11, pr-be)
 
 magic_obj.c (10): create water, enchant weapon, locate object (`name=`),
 identify, dispel invisibility, create light, continual light, animate
@@ -2337,7 +2337,7 @@ Spells are done. Next: travel and movement (do_move, do_flee, look,
 consider_fleeing, wander/go_home, the auto-look after teleports, the
 death trap and fall rooms), which fills the stubs above.
 
-### Travel and movement (2026-11-12, pr-be, uncommitted)
+### Travel and movement (2026-11-12, pr-be)
 
 move.c, offensive.c do_flee, look.c, utils.c event_teleport / event_river,
 trap.c, mobact.c: ported as Character, Room, Exit, Mob and Trap behaviour.
@@ -2412,7 +2412,7 @@ move cost, a locked door opened with a key that crumbles, followers and
 flee, fall rooms and a death trap, look and the positions, a sentinel
 stays while a mob wanders and a hunter finds its quarry. 64 pass.
 
-### The remaining mob TBDs (2026-11-12, pr-be, uncommitted)
+### The remaining mob TBDs (2026-11-12, pr-be)
 
 mob.py: timed hatred and fear (`hate`/`fear` record the expiry in
 memory beside the relationship, as the C's opinion lists; `hates`/`fears`
@@ -2438,7 +2438,7 @@ Tests: tests/test_mob_minds.py (3); conftest has every wear slot role.
 67 pass. docs/travel.org has the section.
 
 
-### The item commands: get, drop, wear, remove (2026-11-13, pr-be, uncommitted)
+### The item commands: get, drop, wear, remove (2026-11-13, pr-be)
 
 The first commands as commands. `pr_be/command.py` is the core from
 docs/commands.org: `@command(*words, position, level, lag, mobs,
@@ -2493,7 +2493,7 @@ __pycache__). The graph covers pr-be (14k nodes) and src (4k). Use
 `graphify explain "<symbol>"` for where a C or Python function lives
 and what calls it, before any grep.
 
-### Commands are a parser and an action (2026-11-13, pr-be, uncommitted)
+### Commands are a parser and an action (2026-11-13, pr-be)
 
 Sam: the single command function mixed two levels, what the player
 types and a Python function with real arguments. Rewritten: each
@@ -2511,7 +2511,7 @@ things.py: `parse_get`/`take_all`/`take_from_floor`/
 skips a thing that has moved since the line was read. 79 pass.
 docs/commands.org "Built" describes the shape.
 
-### Put and give (2026-11-13, pr-be, uncommitted)
+### Put and give (2026-11-13, pr-be)
 
 things.py: `parse_put` / `put_items`, `parse_give` / `give_items` (and
 `Character.give_coins` for "give n coins"). On Character: `put_item`
@@ -2527,7 +2527,7 @@ of someone's no-drop, the rarity log), `give_coins`, `_refuses_gift`,
 (OBJECT_FITS_IN_OBJECT, volume and the three sorted dimensions),
 `contents_volume`. Tests: 2 more in test_things.py; 81 pass.
 
-### The door and look commands (2026-11-13, pr-be, uncommitted)
+### The door and look commands (2026-11-13, pr-be)
 
 commands/doors.py: open, close, lock, unlock, pick, crack as parsers
 returning the Character's own `open_`, `close_`, `lock`, `unlock`,
@@ -2546,7 +2546,7 @@ look.c hash_string. Left out: examining an item set by name (the set
 bonus display is the item-set feature). Tests: tests/test_doors_looking.py
 (3) over the travel world; 84 pass.
 
-### The player queue and the wheel (2026-11-14, pr-be, uncommitted)
+### The player queue and the wheel (2026-11-14, pr-be)
 
 The wheel already existed (clock.py). New: `pr_be/engine.py` `Engine`
 (`connect`/`disconnect`, `pulse`, `run`, `run_seconds`): each pulse ticks
@@ -2559,7 +2559,7 @@ scheduling mob `think` on the wheel, the periodic pulse blocks (zone
 save/reset, affect pulse, special rooms, tic), output and prompts
 (connection layer). Tests: tests/test_engine.py (3); 87 pass.
 
-### Movement and posture commands (2026-11-22, pr-be, uncommitted)
+### Movement and posture commands (2026-11-22, pr-be)
 
 commands/movement.py: north/n, east/e, south/s, west/w, up/u, down/d,
 ne, se, sw, nw, enter, leave, go, flee, follow, stand, sit, rest, sleep,
@@ -2574,7 +2574,7 @@ priority; `queued_lines` shows the order; `take_turn` pops the head.
 Sam: use Python's priority queue, not a hand-rolled insert. Tests:
 tests/test_movement_commands.py (5); 92 pass.
 
-### Account passwords: in the database, checked at login (2026-11-22, pr-be, uncommitted)
+### Account passwords: in the database, checked at login (2026-11-22, pr-be)
 
 The database had no password hashes: the JSONL was extracted without
 `--include-secrets`, which strips `pw` from players and accounts. Sam:
@@ -2600,7 +2600,7 @@ clears `pw` and saves, so each account moves to the new scheme at its
 owner's first login. `Account.password_hash` is the new field.
 Tests: tests/test_passwords.py (3); 95 pass.
 
-### The connection layer (2026-11-23, pr-be, uncommitted)
+### The connection layer (2026-11-23, pr-be)
 
 The first slice: an existing player logs in with their current password
 and plays. `pr_be/server.py` (asyncio listener, the pulse at 100 Hz;
@@ -2625,7 +2625,7 @@ Smoke-tested against the real database on a local port: banner, unknown
 account, illegal name, empty line closes. Tests:
 tests/test_connection.py (7); conftest has `character_of`; 102 pass.
 
-### Mail is the player's own (2026-11-23, pr-be, uncommitted)
+### Mail is the player's own (2026-11-23, pr-be)
 
 Sam: mail belongs with the player, a Mail class with instances; it does
 not land in the hands unasked; the room has no part in it; no new verb.
@@ -2641,7 +2641,7 @@ read N`, `mail delete N`, `mail <note> <player>`. tools/migrate_mail.py
 run 2026-11-23: 4 of 4 records migrated (sender from the From line,
 sent None, unread). Tests: tests/test_mail.py (2); 104 pass.
 
-### Writing on a note (2026-11-29, pr-be, uncommitted)
+### Writing on a note (2026-11-29, pr-be)
 
 The C's "string editor" is only a capture: lines appended until one
 ending in '@', a limit, a callback (modify.c string_add). Now
@@ -2675,7 +2675,7 @@ record added/removed rows so writes can be deferred to save points later
 bound, mobs outside the 115 saveable zones, when to turn write-through
 off. Next: build it, then quit and the save points on top.
 
-### The object cache, built (2026-11-30, pr-be, uncommitted)
+### The object cache, built (2026-11-30, pr-be)
 
 pr_be/cache.py (`Entry`, `Cache`) and the Store over it (see
 docs/cache.org "Built"): one object per id, eager loading of a Room or
@@ -2701,7 +2701,7 @@ load. Smoke against the real db: room 3000 (46 people) loads in 124 ms
 into 632 entries, a second load is the same object. 110 pass. Next:
 quit and the save points as the cache's first lifecycle callers.
 
-### Spell helpers onto Spell (2026-12-07, pr-be, uncommitted)
+### Spell helpers onto Spell (2026-12-07, pr-be)
 
 Sam: the 22 loose functions at the top of spells/spells.py were all part
 of a spell's action on its targets, so they belong on Spell. Moved as
@@ -2752,6 +2752,57 @@ command modules import them from utils. The item-shaped look.c helpers
 (`_two_handed`, `_length`, `_wear_word`, `_condition_number`,
 `_char_condition`, the wear-slot and liquid-colour tables) stay in
 characters.py for now. 110 pass.
+
+### number and dice to utils; lazy imports lifted (2026-12-08, pr-be)
+
+Sam, reading spells.py: `number` is a general thing, not combat's, and
+things used all over a module should be top-level imports. `number` and
+`dice` moved from rules.py to utils.py; `Dice.roll` in model uses
+`dice`. The 139 `from pr_be.combat import number`/`dice` lines inside
+method bodies in characters.py, spell.py, item.py and spells/spells.py
+(leftovers of the old circular import) are gone, replaced by one
+top-level `from pr_be.utils import dice, number` each; combat.py and
+rooms.py import `number` explicitly instead of through the rules star.
+The one test that patched `pr_be.combat.number` now patches
+`pr_be.characters.number`. 110 pass.
+
+### Spell descriptions as a field (2026-12-08, pr-be)
+
+Sam, reading the Spell kinds: the class docstring was only a C pointer,
+useless inside Python; the real description sat in the cast docstring;
+a field is searchable from the database. Sam asked whether the C had
+described spells: not in spell_info (beats, position, flags, targets,
+pointer only); the descriptions are the 167 `.topics spells` entries of
+help_table, already in the db as HelpEntry (usage, type, save, tomes,
+text). Those stay the player's; the new field is the designer's.
+`Ability.description` added; `SpellDefinition.description` added so the
+table rows carry it too. A script rewrote all 258 Spell kinds and 91
+Skill kinds: the class docstring and the cast docstring's leading C
+reference become one `#` comment above the class
+(`# SPELL_ARMOR, spell table entry 1; C: cast_armor(); magic_prot.c
+spell_armor`), the rest of the cast docstring becomes
+`description: str | None = ...` after `name`, cast keeps no docstring
+(one docstring-only stub, Ventriloquate, now reads `pass`). 226 kinds
+have a description; the 32 without are the castless table entries.
+tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
+by number (targeted update_one; 14 spell rows have none). 110 pass.
+
+### Monster summoning by kind, spell.py imports lifted (2026-12-09, pr-be)
+
+Sam: `create_monster`'s vnum-range randomness and the 240→239 / 249→250
+swaps are opaque; each `<=` band should be a random choice from a list of
+Mob classes. The C's prototypes 201-249 are world/MOB/_Midgard_tunnels.mob
+(goblin .. rattlesnake) and 250-262 _Shark.mob (giant spider .. troll),
+both compiled into ALLMOB and present as kinds in mobs/midgard_tunnels.py
+and shark.py. `Spell.create_monster(caster, level)` now lists each band
+by kind name and resolves the pick through the store's class registry
+(no mob imports in spell.py); the room check comes first and a kind that
+is not there is the C's "You failed." The seven monsum kinds' descriptions
+name their monsters. A MonsumSpell base with per-kind bands was built
+first and reverted: Sam wanted the lists inside the method, nothing more.
+spell.py's eleven in-method imports (random, context, combat, effects,
+names) lifted to the top; only CharmPersonSpell stays lazy, because
+spells.py imports spell.py. 110 pass.
 
 ### Absolute imports (2026-12-07, pr-be be316e6)
 
