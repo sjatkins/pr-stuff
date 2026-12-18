@@ -1,0 +1,330 @@
+{
+ "GAzKrsAN.eQAnlw7ABtP": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "ykJG5Ytw.aSFFpcxAAVa": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "UMyef41l.z1n0BxRgfMI7": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "z198NYMQiw.z8MRMcCcSNvq": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "GAzKrsAN.z7oq4OFApI51": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "UMyef41l.i8wn0IWxmSy": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "owylyEtp.cgOIHq9SX8l": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "GAzKrsAN.l4zbBZLUR0b": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "GAzKrsAN.uLAeKHNKi9": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "GAzKrsAN.jJfGUZQRvsm": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "UMyef41l.bEbmMN12Anh": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "UMyef41l.jT0AJbNAspI": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "z198NYMQiw.h7OJlftpHYe": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "UMyef41l.z15DtG4MUiGS": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "GAzKrsAN.bUwiToYPxQm": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "GAzKrsAN.z8WyM40dHJ5Q": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "GAzKrsAN.z75otNuUWNby": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "z198NYMQiw.z1A8ptcbK7Qu": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "UMyef41l.z8c7SGH4nW3O": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "UMyef41l.z6g6Eez15Dlm": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "UMyef41l.z5UZZkCATVyW": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "z198NYMQiw.z8yhrAL4WDXt": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "GAzKrsAN.e0OdsgTEaad": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "owylyEtp.htlhBZ11SZH": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "owylyEtp.z7C9871X9nkr": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "owylyEtp.z192MUs467FN": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "UMyef41l.h4l4xAC4Phh": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "z198NYMQiw.jrCC4vVvjUu": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "owylyEtp.z7sJTutuTAIc": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "GAzKrsAN.hXflx2GPOoP": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "z198NYMQiw.ezGSc9MLfDQ": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "GAzKrsAN.iCxJtxjRu6x": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "UMyef41l.fHOGb0ZGxf8": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "UMyef41l.bPCzMPyUYrV": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "z198NYMQiw.Wdc2K8Sc29": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "z198NYMQiw.iR9QwuFG73b": {
+  "type": "armor",
+  "effective_ac": 1,
+  "force": 6,
+  "stopping": 2,
+  "absorb": 1,
+  "timer": 14
+ },
+ "UMyef41l.z2jXTqlRQKTt": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "GAzKrsAN.z2F1kzmyrYG2": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "UMyef41l.honGGKh5YqZ": {
+  "type": "armor",
+  "effective_ac": 34,
+  "force": 5,
+  "stopping": 3,
+  "absorb": 4,
+  "timer": 11
+ },
+ "owylyEtp.by9aqjj8Tg": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ },
+ "owylyEtp.z3gxOSyRZ1uC": {
+  "type": "armor",
+  "effective_ac": 0,
+  "force": 0,
+  "stopping": -1,
+  "absorb": 0,
+  "timer": 0
+ }
+}

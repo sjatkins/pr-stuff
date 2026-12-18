@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-09 (pr-be: number/dice in utils, spell descriptions as a field, monster summoning by kind; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-18 (pr-be: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; docs/tasks.org; damage sink, kill's reward, hunting and hunger earlier in the week; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -675,7 +675,7 @@ so no script exports it or changes directory. Reviewed all scripts
 | `load_players_from_last_backup.sh [file]` | reverse of `backup_players.sh`: extract `stash/` and `account/` from the newest `Backups/players_*.tar.gz` (or `.tar`, or the given file) into `live/lib` and rebuild the indexes. Only ever restores into an empty `stash/`; refuses if players exist or `pr3` is running. Tested against the 09-23 tar in a scratch `PR_HOME`: all 697 player and 280 account files and both indexes byte-identical to `live/lib`. |
 | `PR_SERVER_SCRIPT` | the launch loop the restart script runs under `screen`: calls `setup_pr_home.sh`, rotates `live/logs`, rebuilds indexes, runs `pr3 -p 179 -d live/lib -a 5024 2150`, relaunches on exit; `CLEAN_EXIT` / `BOOT_CLEAN` marker files |
 | `pr_functions.sh` | sourced library: `rebuild_index`, `rebuild_locker_index`, `rebuild_indexes` (players.new, account.list, lockers.save from the directory listings) and `list_all_players`. Replaces `stash/build`, `account/build`, `LockerSave/build`, `stash/list_all_players.sh`, which were hand-written into the data directory in 2016/2023 and travel in every player tar |
-| `restart_pr_server.sh` | stop the game (exact `pgrep -x pr3`), optional clean reboot (`-c`), start `scripts/PR_SERVER_SCRIPT` under `screen` (was `live/PR_SERVER_SCRIPT` on production), wait for the port |
+| `restart_pr_server.sh` | stop the game (exact `pgrep -x pr3`), optional clean reboot (`-c`), start `scripts/PR_SERVER_SCRIPT` under `screen` (was `live/PR_SERVER_SCRIPT` on production), wait for the port. **Not for the local machine:** `screen` is not installed here and is not needed; start the local game directly from `PR_HOME` with `live/pr3 -p 179 -d live/lib -a 5024 2150` in the background and wait for "Entering game loop" |
 | `cron/check_and_restart_pr_server.sh` | probe ports 5024 / 2150 for the banner, three tries 30 s apart, then run the restart script |
 | `cron/backup_players.sh`, `cron/backup_full.sh` | `Backups/players_<date>.tar.gz` of `stash`+`account`; `full_backup_<date>.tar.gz` of all of `lib` |
 | `cron/cleanup_core.sh` | delete `core.*` older than 175 days |
@@ -2787,6 +2787,245 @@ have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
 
+### The hourly update and the mob's turn (2026-12-18, pr-be, uncommitted)
+
+The C's point_update is `#if 0`: the real work is per-character events,
+limits.c ev_update_player (hourly) and mobact.c event_mobile (every
+second). Ported the same way, on the clock wheel. `Character.start_life`
+/ `stop_life` / `_hourly_event` / `hourly_update`: Engine.enter starts a
+player's (random point late in the hour, as the C), Engine.leave stops
+it; a mob's starts on its first `move_to` and stops in `after_death`.
+`hourly_update`: "Tick." for debug, the hunger roll (50 + sustain×5)
+→ `feed(-1)` and new `sober(-1)` (gain_condition DRUNK, "You are now
+sober."), the incapacitated suffer 5 / a mortally wounded player 1,
+the gains up to the limits (a link dead player regains nothing),
+`fade_shield` (Player and Mob rates), a stunned one `update_position`s.
+Gains: `hit_gain`, `mana_gain`, `power_gain`, `move_gain` exactly as
+limits.c (position shares, class flags via new `class_flag`, the race's
+power_gain/refresh/move fields, poison with its damage, starving,
+fast rooms, intrinsics; `is_altar` from base_alignment). Limits:
+`mana_limit`, `power_limit`, `move_limit`, `hit_limit`; `max_pool` on
+Player and Mob now returns them (the "bonus for now" is gone;
+`pool_bonus` is the C's max_mana etc.). rules.py: `CON_REGEN`,
+`WIS_REGEN`, `INT_REGEN` (constants.c regen_bonus columns, extracted
+by script and verified), `MAX_MOVE`, `PULSE_PLAYER`. `Mob.turn` =
+event_mobile: think, a second off the wait, reschedule by the wait
+(special mobs every second). `aid_friends` compares kinds by class, not
+vnum (bare Mob kinds in test_mob_minds have none). Prompt test updated:
+a non-caster's max mana is 100 now. Not done from ev_update_player:
+update_char_objects, check_idling, the arena sweep, combo decay, and
+ev_update_obj (item decay). tests/test_point_update.py (5). 151 pass.
+
+### Calendar and weather; time and weather commands (2026-12-18, pr-be, uncommitted)
+
+Sam asked what time and weather needed: not a time library but the C's
+own game calendar and sky. `pr_be/weather.py`: `Weather(now)` is
+db.c reset_time (hour/day/month/year from BEGINNING_OF_TIME 650336715
+at a real minute an hour, moon from the day, sun from the hour,
+pressure 960 + a seasonal roll, sky from pressure); `hour()` is
+weather_and_time: `another_hour` (sun events and messages at 3, 5, 7,
+12, 18, 20, 22; day, moon, month with `season` = GetMonth, year) and
+`weather_change` + `change_weather` (the pressure walk and the sky
+transitions with rain/snow wording by month). `outdoors(text)` is
+send_to_outdoor (connected, not veg, `Character.is_outside`).
+`time_lines()` and `sky_line()` are do_time and do_weather's text; the
+C's weekday and month names kept. Engine owns one Weather
+(`context.weather()` / `use_weather`) and `_hour` reschedules itself
+every 60 s on the clock wheel. `Room.is_raining` now reads the sky;
+is_dark's TBD removed (the C never set a room's `dark`, so night does
+not darken rooms there either). `commands/calendar.py`: time,
+weather (`show_time`, `show_weather`; a room's `_weather` extra wins,
+inside has "no feeling"). tests/test_weather.py (4). 146 pass.
+
+### Commands: information (2026-12-18, pr-be, uncommitted)
+
+`commands/information.py`: score, consider, kills, spells, skills,
+proficiencies. On Character: `score` (every line of do_score; Player's
+`score_extra` adds time played and saves; Mob's `score_opinions` lists
+hates and fears via the new module function `how_much_longer`),
+`consider` (`_mock` = set_mock, the rounds/to-hit/speed sums, the
+thirteen verdicts, the height line through rules.height_class),
+`show_kills` (MAX_KILL_SHOW 20; rating = 1 + rank × min(30, kills) /
+1000 a kind; the hall rooms' kills table is not kept), `show_spells`,
+`show_skills`, `show_proficiencies` over the class's spell_specs and
+skill_specs (a skill spec naming no Skill kind is a weapon class, so a
+proficiency), `class_by_abbrev` (which_class with its listing).
+Also ported for score: `hit_earned`, `hp_cap`, `rage_limit`,
+`energy_limit` (limits.c) and `rules.graf`, `MAX_HIT`, `MAX_KILL_SHOW`.
+`clan_rank_description` reads the member_of_as_<rank> role. The fake
+store's class registry gained `by_id`/`by_name` to match the real one.
+Not done: time and weather (no game calendar in pr-be yet),
+afflictions (the effect listings). tests/test_information_commands.py
+(4). 142 pass.
+
+### Commands: settings and groups (2026-12-18, pr-be, uncommitted)
+
+`commands/settings.py`: brief, compact, noexits, notell (one
+`Player.toggle(flag, on, off)`), title (`set_title`), save (`save_now`),
+gold (`show_gold`), abort, qui, hi, ignore / unignore (`Player.ignore`,
+`unignore`: the account's ignore_list, "account\tcharacter" entries as
+the C's; `ignoring` now matches the account name exactly), group
+(`Character.show_group` with the C's coloured pool line, `group_with`:
+enrol, kick, disband, the immortal rules, the level spread 50 + low or
+2 × low) and makeleader (`make_leader`: every player follower and the
+old leader re-follow the new one; the charisma follower cap). Left for
+their subsystems: quit and camp (exit_game, rent rooms, save points),
+time and weather (the clock's calendar), afflictions (effect listings).
+tests/test_settings_commands.py (4). 138 pass.
+
+### Commands: speech (2026-12-18, pr-be, uncommitted)
+
+cmds2.c and cmds1.c do_gsay: `commands/speech.py` registers say ('),
+shout, tell, reply (=), tellmore (-), whisper, ask, emote (, :),
+gossip, gsay/gtalk, channel, beep, cls, reset. The methods are
+Character's (`say` rewritten on shared helpers `too_stupid`,
+`speech_stamp`, `hears_back`, `room_hears`; new `shout`, `tell_to`,
+`whisper`, `ask`, `emote`, `gossip`, `group_say`, `find_player_anywhere`,
+`on_tell` hook for mob specials) with Player's `reply`, `tellmore`,
+`set_channel` (the C channels table), `account_record`, `account_has`,
+`ignoring` (account.c is_ignoring_char), `is_away` / `clear_away`, and
+private `_last_tell_from` / `_last_tell_to` / `_away`. Every C refusal
+kept (stupid, noshout, silenced, not tuned in, asleep, link dead, veg,
+notell both ways, questing, ignoring both ways, away notice, "VEGGED...
+sent anyways"). Design: `context.engine()` added beside `clock()` and
+`store()`; Engine registers itself on construction; speech reaches the
+players in game through it. Spoken text is never $-expanded
+(`room_hears`). tests/test_speech_commands.py (6). 134 pass.
+
+### Commands: fighting (2026-12-18, pr-be, uncommitted)
+
+Sam: "Get on with implementing commands." First the offensive.c
+family whose Character methods already exist. `commands/fighting.py`
+registers hit, kill (the same for mortals), slay (level 2009), bash,
+kick, batter, pummel, backstab, assassinate, vital, execute, sunder,
+strike, holy_strike, whirlwind, daze, ambush, slicendice, rescue, assist
+and wimp, with the C table's positions, levels, priority and flush. The
+parsers only find the person; the attack methods keep the C rule (a
+name that is nobody here falls back to the opponent, "Bash who?" with
+none). New on Character: `rescue` (do_rescue in full: warriors only, the
+skill roll with fail_skill, 3 + dex reaction attackers at most, the three
+banzai messages, the fight handed over, a second's wait each), `assist`
+(do_assist: the group member fighting here when unnamed, the charmed-mob
+rule), `group_member_fighting`. On Player: `set_wimpy` (do_wimp; a file
+without the level counts as off). shadowform stays unregistered until
+the skill is written. tests/test_fighting_commands.py (5); Pal in the
+travel fixture is link dead, so the hit test gives them a connection or
+the first blow has divine forces rescue them. 128 pass. Lapse: the
+shadowform removal was done with a Python one-liner, not Edit.
+
+### docs/tasks.org: the parity task list (2026-12-16, pr-be, uncommitted)
+
+Sam asked for an org task file of what pr-be still needs for parity
+with the C game. Surveyed: the 72 remaining markers (characters.py 39,
+spells.py 21, item.py 4, combat.py 4, rooms.py 3, spell.py 1), the docs'
+"not yet" sections, the C heartbeat (comm.c game_loop), the command
+table (388 CommandDefinition rows against the 38 commands registered:
+339 missing, grouped by C file), the special procedures (128 functions,
+332 assignments, none ported), skills (91 kinds, 16 with Character
+methods, no commands), spells (258 kinds, 226 casts), and the systems
+with data loaded but no behaviour (shops 63, help 500, socials 140,
+clans, boards, auctions, lockers, bank, rent). Written as TODO headings
+with checklists by subsystem; linked from README.org. Notable: nothing
+yet gives a mob its turn (Mob.think is only called by a group leader),
+there is no regeneration, zone reset or weather, and no save schedule
+beyond relocate and save.
+
+### Resolving the not-ported markers: hunting and hunger (2026-12-11, pr-be, uncommitted)
+
+Fourth group, the mob-mind leftovers. The hate and fear durations turned
+out to be done already on Mob (`_hate_until` / `_fear_until`, opinion.c
+in full); only the Character base docstrings still said TBD. `hunt` is
+utils.c SetHunting: the hunting flag and `_persist` = level + 1..50; the
+C records no quarry (the hunt step follows the hate list), so the
+never-read `hunts` relationship is removed; an immortal or debug quarry
+hears ">>X is hunting you from <room>". `feed` is limits.c gain_condition
+(hunger, thirst) and gain_fullness: players with the hunger config only,
+the mortal -1→0 and the -1 no-change rule, the "getting hungry/thirsty"
+and "hungry/thirsty" lines, fullness clamped for mortals. 123 pass.
+characters.py markers 28 → 24.
+
+### Resolving the not-ported markers: the kill's reward (2026-12-10, pr-be, uncommitted)
+
+Third group: experience and levelling, read from fight.c damage() (the
+killer's side after the death check), group_gain, modify_exp, limits.c
+gain_exp / drop_level, offensive.c add_kill, cmds3.c gain_apex_points
+and mobrank.c get_mob_rank. `Character.on_kill`: a mob killed outside the
+arena pays experience, through `group_gain` when grouped (the room's
+grouped players' levels summed, worth × (1 + 0.16 per extra player)
+shared per level, "You receive N experience of a total M.") else the solo
+"You gain N experience." in the same zone with the PK-clan fifth; each
+award fades by the kill record (`modify_exp`: a fifth per 20 kills of the
+kind, 5% past 100), is capped at level × 3000, then APEX points at 500+
+with 6+ remorts (`apex_gain`: the C bands over `Mob.rank`, the mobrank
+formula on the kind's prototype values via `Mob._proto`) and
+`change_alignment` (players, not for a Daevish victim; worn gear
+re-applied). `gain_exp` is limits.c's in full; `drop_level` takes the
+level's hit-point share under 420 and re-reckons (`change_max_hit` on
+Player and Mob). New: `Player.kills: list[KillCount]` (kind class_id,
+count; most recent first, 125 kept) with `record_kill` / `num_kills`;
+`rules.exp_needed(level, mult)`, GROUP_XP_BONUS, MAX_KILL_KEEP;
+`Mob.has_special`. The SPEC_DEATH special is `Mob.on_death`, already
+called from `die`. tests/test_experience.py (7) on the real kinds: Rat
+(ershteep, worth 14729) and Thermang (asgard, level 860, rank 84.7
+billion, 50 APEX). Sam: no invented test kinds when real ones exist. 123
+pass. characters.py markers 31 → 28.
+
+### Resolving the not-ported markers: the small Character stubs (2026-12-09, pr-be, uncommitted)
+
+Second group: the ten characters.py stubs that needed only a C function
+or table. `remove_affect_bit` ends every effect that sets the bit (with
+its wearing-off message). `death_cry` is fight.c's: this room hears
+"$n's death cry", every room an open exit leads to hears "someones";
+`die` now calls it instead of a stand-in line that was not in the C.
+`can_cast_in_form` is the humanoid form check. `has_affect_bit_from_spell`
+deleted; its one caller asks `has_effect(ShimmerSpell)`. The weapon break
+in the hit roll scraps the weapon (`Item.scrap`) rather than taking it
+off. `stealth_penalty` and `power_penalty` are obj1.c's, on new
+`Item.metal_weight` / `iron_weight` (recursive through contents; the iron
+share per material is `_IRON_PERCENT`, constants.c materials[].iron).
+`stopping_at` adds obj1.c worn_stopping_bonus (material toughness, metal's
+fighter-purity bonus, barbarian two thirds, the weighted average for a
+location without a slot). `fail_skill` is skills1.c FailSkill against the
+class spec's max_at_guild / max_learn, teaching a point through a new
+`Character.learn` (set_skill: add, or set at 100+). `DEX_SKILL`
+(dex_app_skill) in rules.py with `dex_skill(column)`; slicendice now
+counts the hide column. `gold_to_corpse` puts a `Money.pile` in the
+corpse. 116 pass. characters.py markers 45 → 31.
+
+### Resolving the not-ported markers: the damage sink (2026-12-09, pr-be, uncommitted)
+
+Sam: "there are a lot of not ported comments all over the place. start
+resolving them." Inventory: ~100 markers; 15 are the C's own unnamed item
+flag bits in names.py and two are class ids that spell "tbd"; the real
+ones are characters.py 45, spells.py 21 (in descriptions), combat.py 10,
+item.py 5, rooms.py 3. combat.py first, all ten in resolve_damage, read
+against fight.c damage(): shimmer; a follower struck by its master stops
+following (a player follower may resist at modifier 10) and
+Character.stop_following is now the C's stop_follower in full (charm
+break with its three messages and the charm effect's end, else the quiet
+stop for a stealthy player); crystal shield (strength = remaining hours,
+a tenth of the blow plus 5 wears it, shatter leaves
+Condition.anti_magic_crystal 25 hours, the blow then does 1); stone
+encase is PetrifySpell (number 204, the C table's name); the
+invulnerability globe (quarter damage paid from mana, the attacker's own
+talents read as the C does, or the globe fades); the six blessing
+multipliers (a stroke = any DamageType; the bare hit is None); soul link
+through a new Effect.share field (the C's af.modifier, capped 20) with the
+linked caster taking that share unresisted; equipment damage
+(damage_equipment: one of the 15 worn slots neck..hold for a stroke over
+its kind's threshold, everything worn and carried for an elemental spell
+except the seven no-scrap spells; Item.take_damage/scrap were already
+there); fireshield (fireshield_burns, with WIS_BONUS added to rules.py,
+the C's wis_app[].bonus which it indexes by dexterity; the burn is the
+FireshieldSpell when the delay roll is 0, else Condition.fireshield_nofrag).
+Character.consider_fleeing: whimping out under the wimpy level, the
+linkdead rescue (flee, "rescued by divine forces", home room, saved);
+Mob adds "Acting wimpy." Left inline: the law checks (crime system) and
+sports_cast (arena). One C text fixed: shimmer's TO_VICT line said "$N's
+blow", naming the victim; $n. tests/test_damage_sink.py (6);
+test_travel's hero now has a stub connection (a linkdead hero was being
+rescued mid-fight), Pal stays link dead. 116 pass.
+
 ### Monster summoning by kind, spell.py imports lifted (2026-12-09, pr-be)
 
 Sam: `create_monster`'s vnum-range randomness and the 240→239 / 249→250
@@ -2809,3 +3048,32 @@ spells.py imports spell.py. 110 pass.
 Sam: `from pr_be.x import`, never `from .x import`; the standard form and
 Sam's own habit. All 361 relative imports in 22 files converted, none
 left; a module can now run as a script. Convention saved in memory.
+
+### C game report: Moses lost 98 levels at Zain (2026-12-07/09, src 5445cb1f, not deployed)
+
+Report: killing Zain Misraria (mob 92028, EyeofTerror, `eot_zain`), Moses
+lost ~250M exp and 98 levels; not reproduced by N. Unproven, but the only
+path found that can take that many levels is energy drain:
+`energy_drain_pc` (magic.c) -> `drop_level` (limits.c), one level per
+drain, exp clamped down with it. Zain casts it and at level 600 skips the
+50% throttle for mobs under 500 (fight.c SPELL_ENERGY_DRAIN). The
+SPELL_EDRAIN_PROTECTION affect caps it at 20 per window (roll
+`number(1,20) > modifier`), lasting ~10 ticks (60 s each) after the last
+drain, then it resets; 98 levels needs four resets, about an hour at
+Zain in total. Ruled out: death penalty (max ~4.5M), a negative kill
+award (mob exp too small to overflow s32; damage clamped at 0).
+Open question for Moses: gradual during the fight, or all at once at the
+kill? If all at once, look again at the death proc (it extracts helpers
+92035/92036 mid-kill).
+
+Done: each successful drain now logs under LOG_DEATH,
+`<victim> energy drained by <caster> [vnum] (<spell|potion|wand|staff|
+scroll|weapon spell>, <cast|backfire>) at <room>, fighting <opponent>
+[vnum]: level a -> b, exp x -> y, protection n/20`. `energy_drain_pc`
+takes the spell type and cast/backfire to say so. Builds clean; not run
+in game.
+
+Side finding, not fixed: `modify_exp` (fight.c:27) pays exactly 0 on the
+101st solo kill of a mob (`> 100` should be `>= 100` for the 5% floor),
+and `gain_exp` treats a 0 gain as a loss and runs the level-drop loop.
+Harmless unless exp is already below the level's threshold.
