@@ -25,6 +25,10 @@ graphify-out/*.sig
 # editor lock files
 .#*
 
+# Python bytecode (scripts/, py_json/tools/ ...)
+__pycache__/
+*.pyc
+
 # Player and full backups made or restored by the scripts
 /Backups/
 
