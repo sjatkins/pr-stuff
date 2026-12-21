@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-18 (pr-be: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; docs/tasks.org; damage sink, kill's reward, hunting and hunger earlier in the week; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-21 (pr-be: cmds3.c ported whole via tools/cfunc.py, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2786,6 +2786,83 @@ spell_armor`), the rest of the cast docstring becomes
 have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
+
+### cmds3.c ported in one pass; graphify's Claude hooks installed (2026-12-21, pr-be and pr-stuff, uncommitted)
+
+The first file done the cfunc way: `cfunc.py --file cmds3.c` dumped all
+32 unregistered words with their entries and bodies, and
+`pr-be/src/pr_be/commands/cmds3.py` registers every one over new Player
+methods in the cmds3 section of `characters.py` (`show_who`,
+`show_short_who`, `show_users`, `show_linkdead`, `show_where`,
+`show_info`, `show_levels`, `show_commands`, `show_socials`,
+`show_wizhelp`, `show_text`, `show_world`, `set_page`, `set_terminal`,
+`show_attributes`, `show_afflictions`, `show_apex`, `touch`). The
+rerun of `cfunc.py --file cmds3.c` lists nothing; 242 commands remain
+of 386. Supporting pieces: `rules.py` gained `REMORT_TALENTS` (the 363
+rows of constants.c remortAttributes as name, flag, max upgrades),
+`IMMORTAL_RANKS`, `APEX_TABLE`, `AVATAR`, I2 I3 I4; `login.Texts` now
+loads every lib text (news, oldnews, credits, wizlist, donations,
+services) and the server hangs it on `engine.texts`; `Engine.started`
+is the C boottime. Honest gaps, noted in docs/tasks.org: set bonuses
+print their header only (item sets TBD), apexlist reads 0 everywhere
+because the C never saved spent apex points, `is_police` and
+`in_contest` are still TBD stubs. Tests: `tests/test_cmds3_commands.py`
+(7 tests); suite 166 pass.
+
+Sam caught me grepping Python by hand again, repeatedly, when the graph
+answers in one request. The cause turned out to be a missing setup step:
+`graphify claude install` had never been run for pr-stuff, so no hook
+forced the lookup. It is run now: `pr-stuff/CLAUDE.md` holds the
+graphify rules (`graphify def NAME`, `callers`, `callees`, `outline
+FILE`, `tests NAME`, `query`), and `pr-stuff/.claude/settings.json`
+has PreToolUse hook-guards on Read/Glob and Bash/Grep plus a
+SessionStart hook on compact. Both are new files at the home repo
+root, uncommitted.
+
+### The porting tool, and the pace of commands (2026-12-21, pr-be, uncommitted)
+
+Sam: the data model went fast; the missing commands are slow because
+I reread the C for each one instead of using the explorations, the
+pr-be docs and graphify, and I should build tools where those fall
+short. `pr-be/tools/cfunc.py` is that tool: for a command word or
+handler it prints the entry from `explorations/commands.org` (every one
+of the 386 commands has one: syntax, behaviour, data touched), the
+handler's body from the C, and its message strings marked where pr_be
+already has them; `--file cmds3.c` batches every unregistered command of
+a file; `--missing` counts what is left (274 of 386: wizard.c 73,
+other.c 40, cmds3.c 32, skills1.c 18, cmds1.c 15, builder.c 12, cmds2.c
+11, offensive.c 11, clan.c 9, zone.c 7, the rest under 7 each). The
+working method from here: one C file per pass, one test file, no
+hand-reading of the C.
+
+### Zone resets as stocking rules on rooms; the stock command (2026-12-19, pr-be, uncommitted; database migrated)
+
+Design in `pr-be/docs/zones.org` (Sam's decisions 2026-12-18). The C's
+zone lines (`in <rooms> load atmost N mob V with {...}`) are now
+`StockRule` objects (own collection, class_id `fAHeFCzWF2w`), each a
+`StockSpec` (kinds by class name, never vnum; count; refill = `upto`;
+chance; carries; contains; alternatives = the chains) related to its
+Rooms by the new `stocks` role (`z5JZCSzwm`, many-to-many). `pick_room`
+is the file's `in (a | b)`, `once` is `boot_only`, `group` is
+`loadgroup`, `order` keeps the file's line order. `Zone` lost `commands`
+and `boot_only`; `zone_limit` names kinds. `Engine._zone_minute` ticks
+every zone each real minute; `Zone.tick/restock` and `Room.restock`
+fetch a room's contents once (`Room.get_contents`) and load the
+shortfall; `Mob.dress` is mob_start. Immortal `stock` command (bare,
+now [dry], keep/refill N kind [P%], with R kind [N] [P%], note, drop,
+find kind), gated like the C's zone commands by test range below I8.
+
+`tools/migrate_zone_rules.py` ran once against the loaded database:
+129 zones, 4246 rules, 6956 rows (33 pick-a-room, 138 boot-only, 32
+grouped, 89 with alternatives); 11 vnums named no kind and were dropped
+(logged). The first run failed on a duplicate row (a line naming a room
+twice) after rewriting the zones; the zone documents were restored by
+id from `py_json/out/zones.jsonl`, the partial rules and rows deleted,
+and the tool fixed (rows deduped, rules and rows written before the
+zones). Live check: On the Ocean of Despair lists its three rules with
+counts; Abyss dry run loads nothing (fully stocked). 159 tests pass
+(test_zones.py 7, test_stock_command.py 1). Not done: `zreset`,
+`stock` verbs for alternatives/pick_room, an export to file syntax.
 
 ### The hourly update and the mob's turn (2026-12-18, pr-be, uncommitted)
 
