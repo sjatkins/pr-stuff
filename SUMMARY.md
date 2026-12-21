@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-21 (pr-be: cmds3.c ported whole via tools/cfunc.py, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-21 (pr-be: other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2787,6 +2787,160 @@ have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
 
+### Overnight run: porting the remaining command files without stopping (2026-12-21 evening, pr-be, uncommitted)
+
+Sam asked for every unported command file in turn, notes on problems,
+no stopping between files. Order: smallest mortal-facing first,
+wizard.c last. Progress and gaps are logged per file in
+docs/tasks.org; this entry collects the run.
+
+- obj2.c (drink, eat, fill, pour, sip, taste): done, 175 tests pass.
+  `cfunc.py --table NAME` added for C data tables (drink_aff, drinks,
+  drinknames came from it); clangd's goToDefinition on a C global
+  lands on the extern in externs.h, not the table, until its
+  background index covers constants.c, so the tool was the right
+  answer. `Player.gain_condition` factored out of feed/sober.
+- Problem noted: the cfunc dump's line numbers are the scratch file's;
+  LSP positions need the C file's own line, which the dump prints as
+  `// file.c:N` at each body.
+- cmds1.c (15 words): done, 180 tests pass. Came with it: social.c's
+  do_action as `Character.social`, tried by the interpreter before
+  "Arglebargle" (there was no social executor at all); a real map
+  renderer, `pr_be/roommap.py`, replacing the show_map stub; Corpse
+  slices and poison chance; CorpseSlice food kind; `page` on Other and
+  Book. cfunc.py's `--body` now skips prototypes with parameters (it
+  used to stop at `static void f(...);`). Problem noted: pyright caught
+  `_AC_APPLIES` undefined in `Character.good_buff` (dead code, now
+  defined from handler.c); two of my new method names collided with
+  existing ones (`report`, `clear_away`) and the suite caught both.
+- skills1.c (18 words): done, 183 tests pass. The druid's five forms,
+  the bear and cat stacks, bearslam/pounce/maul/rake/roar/flurry/prowl,
+  disarm, doorbash, retreat, track (show_track now really tracks), fish,
+  dice; all on Character since mobs use the attacks. Problems noted:
+  my first insertion landed inside the Mail record class (the anchor I
+  chose was Mail.header, not the end of Character); fixed by moving the
+  four small record classes below the new section. `cfunc.py --body
+  track` returns the command do_track, not the C helper track(); I read
+  the helper another way once and have noted the tool gap in tasks.org.
+  The editor's pyright still reports reportOptionalMemberAccess and
+  unresolved pr_be imports in the tests, so the VS Code plugin is not
+  reading pr-stuff/pyrightconfig.json (the CLI pyright does); worth a
+  look at the plugin's settings.
+- offensive.c (11 words): done, 185 tests pass. Five thief strikes and
+  breath only needed table entries; berzerk, order, peek, preparation,
+  shadowform and vanish are new Character methods. Problems noted: no
+  BerzerkSkill kind exists (SKILL_BERZERK never made it into the spell
+  table port), so the old berzerk is unlearnable; Effect has no
+  per-phase quiet, so a pulse buff that should land silently but speak
+  at its end (shadowform) also speaks its default landing line.
+- cmds2.c (11) and clan.c (9): done, 188 tests pass. Clan membership
+  rides the existing member_of_as_<Rank> relation; invites are
+  per-session on the character as in the C. Problems noted: the
+  command gate ignores the granted/revoked lists; "#{c4}"/"#{c5}" are
+  not colour codes the terminal knows (zc4/zc5 are), so say's colour is
+  silently dropped today; Clan has no clanmaster/deputy fields.
+- zone.c (7): done, 189 tests pass. The listings print StockRules
+  per room in place of the C command-list syntax; zreset/zbreset run
+  Zone.restock; zpurge clears rooms through Room.purge.
+- wizard.c (71 commands: account, adelete, advance, grant/agrant,
+  revoke/arevoke, arena, as/asimm, aset, atell, chaos, clean, comment,
+  data, debug, disable/enable, echo, file, fine, force, goodies,
+  invisible, iremort, linkload, listapplies, listskills/listspells,
+  load, lockout, logging, maxplayers, maze, mutateinfo, newbieset,
+  noaffect, nohassle, nonew, norent, noshout, passwd, peace, police,
+  rchar, reboot, repair, resetallplayers, resetcds, restore, return,
+  runninglog, sendall, set, setall, setinfo, shutdow, shutdown, snoop,
+  spy, stats, stealth, stresstest, switch, system, transfer, trashcan,
+  wizlock, plus the christmas/invasion/crash/dumpmode stubs): done, 218
+  tests pass. limits.c advance_level and gain_exp_regardless were added
+  (advance, iremort). The connection moved from Player to Character so
+  switch/return/as work on a mob body. Engine-side hooks (shutdown,
+  reboot, snoop mirroring, lock lists at login, command stats) are
+  flags/attributes set but not yet read; every gap is in
+  pr-be/docs/tasks.org.
+- builder.c (offset, goto, at, mat, form, entrances, foreach, purge,
+  rload, rsave, tsave): done; Room.form, Mob.extract, Item.extract added.
+  Area-file commands are stand-ins (see tasks.org).
+- stat.c (rstat, stat, mstat, pstat, astat, whois): done; the four dumps
+  are Player methods reading the objects' own accessors.
+- cast, prompt, insult, moveto, string, exec (the one-command files):
+  done; cast parses and resolves targets onto the existing cast_spell;
+  moveto is a breadth-first path over exits walked by the clock.
+- lockers.c (list/get/put/log_locker): done; a room's locker is a
+  Storage record of kind "locker".
+- objdb.c (mutateobj, objstats, oedit): done; the apply schema table and
+  prototype apply statistics live in item.py, Item.mutate is the C's
+  mutate_object.
+- utils.c (resetplayer, worldstats): done; Item.reset_to_kind is the C's
+  reset_one_item pair.
+- show.c (show, zones): done; Mob gained xpr, gold_ratio and rank_string
+  from mobrank.c, Zone the listing and population counts.
+- obj1.c (pay, socket): done; Item gained the socket helpers and the gem
+  removal cost table replaced its TBD.
+- alchemy.c (potion_add, potion_make): done; the recipe table lives on
+  the PotionGlobeBottle kind, the brew encoding is the one the C's
+  comment described (its code had a bug).
+- help.c (help, listhelp): done over the 500 HelpEntry records; the lib's
+  help page is a Texts file now.
+- ticks.c (ticks, timer): done; the Engine holds the tick table and the
+  subsystem timers, only the zone interval is live yet.
+- events.c (events, cancel): done over the clock; scheduled calls now
+  carry ids.
+- log.c (config, view): done. The log bits are kept on the Player; the
+  in-game echo of log lines to immortals who watch a category is still
+  to come with logging.
+- redit.c (edit/redit with its 24 fields, rdig, roomcopy): done, 190
+  tests pass. Room gained a max_tracks field. The CHK_PLAYER_ZONE
+  macro's message is not reachable through cfunc (header macro), so
+  the refusal wording is mine.
+
+### pyright and clangd language servers wired into Claude Code (2026-12-21, pr-be and src, uncommitted)
+
+Sam's idea, after the pysyms discussion: a real language server fills
+the gap graphify leaves without jedi's per-call reparse, since the
+server holds one index in memory. Done: `uv tool install pyright`
+(pyright-langserver on PATH beside graphify); clangd was already on
+the box; Sam installed the official `pyright-lsp` and `clangd-lsp`
+plugins. `src/compile_flags.txt` (new, untracked in the src repo)
+carries makefile.linux's flags so clangd resolves `h/` and the
+NO_RUBY build with no compile database. `[tool.pyright]` in
+pr-be/pyproject.toml points at the uv venv. Checked: documentSymbol
+on names.py lists every enum member; hover on `obj_apply_stats` in
+other.c gives its type and header. The lookup order in CLAUDE.md and
+docs/porting.org now runs graph, then LSP, then pysyms, then cfunc.
+Clang-tidy also now reports on the C as it is read (other.c: an
+integer division in a float context at line 300, a misleading
+indentation at 195); these are observations, src/ rules unchanged.
+
+### other.c ported in one pass; pysyms.py for what the graph does not index (2026-12-21, pr-be, uncommitted)
+
+The second file done the cfunc way. `pr-be/src/pr_be/commands/other.py`
+registers all 40 unregistered words of other.c: the 21 spec-proc words
+(buy, sell, deposit, rent, post ...) as `Player.not_here`, which asks
+each mob in the room `Mob.on_command(who, word, argument)` (a new hook,
+unclaimed until the shop, bank, guild and board files are ported) and
+then says the C's "Sorry, but you cannot do that here!"; bug / idea /
+typo (`Character.report`, appending to `engine.lib`); quit and camp
+(`Player.leave_game` is the C's exit_game: time played, out of the
+engine, saved where it stands or nowhere, back to the account menu
+through `engine.login`); deafen, modes, massdie, guard; donate and
+sacrifice; hide, sneak, steal; quaff, recite, use (staff and wand);
+practice. Tests in `tests/test_other_commands.py` (6); suite 172 pass.
+`cfunc.py --file other.c` lists nothing; 202 of 386 commands remain.
+The gaps are written under other.c in docs/tasks.org: the no-rent and
+indestructible item bits and the hear-sounds player bit have no names
+in names.py yet; worn-item and item-set abilities in `use` are TBD;
+item spells cast at the caster's level, not the item's.
+
+Sam asked why graphify, given the AST, could not list PlayerFlag's
+members or find the ChangeKind alias. It parses them and keeps only
+definitions as nodes. Rather than fall back to grep (which I did once
+more and was called on), `pr-be/tools/pysyms.py` now lists module-level
+assignments and class-body members from the ast: `--class Name`,
+`FILE --find word`. CLAUDE.md and docs/porting.org name it as the step
+between the graph and the C. Sam also asked about an LSP: jedi would
+do it but reparses per call; not adopted.
+
 ### cmds3.c ported in one pass; graphify's Claude hooks installed (2026-12-21, pr-be and pr-stuff, uncommitted)
 
 The first file done the cfunc way: `cfunc.py --file cmds3.c` dumped all
@@ -2829,9 +2983,9 @@ handler it prints the entry from `explorations/commands.org` (every one
 of the 386 commands has one: syntax, behaviour, data touched), the
 handler's body from the C, and its message strings marked where pr_be
 already has them; `--file cmds3.c` batches every unregistered command of
-a file; `--missing` counts what is left (274 of 386: wizard.c 73,
-other.c 40, cmds3.c 32, skills1.c 18, cmds1.c 15, builder.c 12, cmds2.c
-11, offensive.c 11, clan.c 9, zone.c 7, the rest under 7 each). The
+a file; `--missing` counts what is left (as of 2026-12-21 evening: 2 of 386,
+both dead: builder.c zone and a ruby_cmds.c parse artifact; it was 274
+when the tool was written). The
 working method from here: one C file per pass, one test file, no
 hand-reading of the C.
 

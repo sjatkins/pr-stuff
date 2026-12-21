@@ -1,0 +1,10 @@
+{
+  "venvPath": "pr-be",
+  "venv": ".venv",
+  "pythonVersion": "3.14",
+  "include": ["pr-be/src", "pr-be/tests", "pr-be/tools", "py_json"],
+  "extraPaths": ["pr-be/src"],
+  "typeCheckingMode": "off",
+  "reportUndefinedVariable": "error",
+  "reportMissingImports": "error"
+}
