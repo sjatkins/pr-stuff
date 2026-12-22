@@ -1,410 +1,373 @@
-# Graph Report - pr-stuff  (2026-12-21)
+# Graph Report - pr-stuff  (2026-12-22)
 
 ## Corpus Check
-- 560 files · ~2,943,752 words
+- 561 files · ~2,945,284 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 252 file(s) not represented in the graph (top: .o 108, .org 40, (none) 32)
-- WARNING: 252 of 816 files seen (31%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 252 of 817 files seen (31%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 20691 nodes · 92114 edges · 936 communities (190 shown, 746 thin omitted)
-- Extraction: 51% EXTRACTED · 49% INFERRED · 0% AMBIGUOUS · INFERRED: 44682 edges (avg confidence: 0.93)
+- 20723 nodes · 92160 edges · 1002 communities (194 shown, 808 thin omitted)
+- Extraction: 52% EXTRACTED · 48% INFERRED · 0% AMBIGUOUS · INFERRED: 44678 edges (avg confidence: 0.93)
 - Token cost: 237,090 input · 7,399 output
 
 ## Graph Freshness
-- Built from commit: `c27417de`
+- Built from commit: `5cefda85`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - BodyPartDefense
 - Dice
-- BodyPartDefense
+- Sex
 - structs.h
-- execute
+- Connection
 - obj_data
 - spells.py
 - WearFlag
 - char_data
 - BodyPartDefense
-- Condition
+- Effect
 - RaceName
 - act
 - number
-- racial_info
+- typing
 - food.py
 - Material
 - necklace.py
-- midgardmuseum.py
+- Zone/parser.c
 - ObjectFlag
 - Rarity
-- cmds3.c
-- abyss.py
+- cmds1.c
+- ClassName
 - Money
-- characters.py
-- char_to_room
+- skills.py
+- str_cmp
 - item.py
 - cloak.py
 - Model
-- castle_python.py
-- oldportbeach.py
+- symtab.c
+- midgardmuseum.py
 - towersorcery.py
 - body_armor.py
 - names.py
 - bracer.py
 - dagger.py
 - connection_data
-- Zone/parser.c
-- clock
+- castle_python.py
+- oldportbeach.py
 - Dimensions
-- items/other.py
-- sendf
+- Other
+- act
 - boots.py
-- handler.c
-- handler.c
-- Container
-- Audio
+- midgard_tunnels.py
 - treasure.py
+- Dimensions
+- Audio
+- deadly_exhibit.py
 - leggings.py
 - light.py
-- limits.c
-- yuanti.py
+- sendf
+- rabbit_warren.py
 - sleeves.py
-- ContainerFlag
+- test_zones.py
 - gloves.py
 - potion.py
 - DamageType
-- Zone
-- Connection
+- u32
+- spell_entry
 - Drink
 - shield.py
 - Player
 - warhammer.py
-- .tell
-- .score
+- Character
+- time
 - shortsword.py
-- re
+- classes.py
 - belt.py
 - trinket.py
 - boat.py
-- shop_data
+- hauntedmansion.py
 - oedit.c
-- Character
+- .tell
 - polearm.py
 - trash.py
 - Armor
 - affected_pulse_type
 - club.py
 - skills1.py
-- axe.py
+- ExtraDescription
 - tranparse.py
-- Object.c
+- Integer
 - BoardFlag
 - players.py
 - speech.py
-- TrapEffect
+- WeaponClass
 - s32
 - BodyPart
 - s16
 - worn.py
 - mace.py
-- WeaponClass
+- things.py
 - AMPL/scanner.c
 - looking.py
-- symtab.c
-- Ticks
-- Zone/scanner.c
+- Zone
+- limits.c
+- Zone/parser.c
 - item_t
 - quarterstaff.py
 - scripts/restart_pr_server.sh
 - tran_ruby.c
-- .puke
+- Exit
 - spear.py
 - cmds3.py
-- act
-- index_mem
+- insidedarkhornhill.py
+- racial_info
 - acct_data
-- StockRule
+- index_mem
 - clan.py
 - broadsword.py
 - knife.py
 - package.json
 - scroll.py
-- context.py
+- .display_name
 - class_entry
 - hammer.py
-- doors.py
-- test_connection.py
-- audio.py
+- Weather
+- FakeStore
+- shop_data
 - api_server.py
 - flail.py
 - staff.py
 - wand.py
 - bastard.py
-- cli.py
+- ExtraDescription
 - handaxe.py
 - tran.c
 - Component
 - sabre.py
 - wings.py
 - Parser
-- AMPL/parser.c
-- Purge/utl1.c
+- Array
+- settings.py
 - RoomMap
 - Proc.c
 - scimitar.py
-- rapier.py
+- thaumlorefortress.py
 - movement.py
-- spell_entry
-- whip.py
-- Exit
-- Schema.c
-- halberd.py
-- VnumList
-- Save/utl1.c
-- remort_options
+- objdb.c
 - extras.py
-- item_set_ability
-- zone.py
-- BoneKey
-- parse_block
-- obj2.py
+- characters.py
+- Schema.c
+- char_stats_data
+- Hash
+- Save/utl1.c
+- tran_file
+- goblinkingdom.py
+- Purge/utl1.c
+- Ticks
+- castlemistamere.py
+- rapier.py
+- city_graveyard.py
 - restart_pr_server.sh
 - liquid_t
-- command
-- util.c
+- strip.c
+- Engine
 - us_debt.sh
 - cmds1.py
-- SectorMapStrings
-- submit.c
+- pre_NEW_ACCNT
+- AMPL/parser.c
 - Room
 - battleaxe.py
-- s8
-- missile.py
-- Save/memory.c
-- Range
+- dwarven_kingdom.py
+- AncientSpellPouch
+- BagOfGreenDragonScales
 - commands/other.py
-- mock_char_data
-- tree_node
-- wizard.c
-- parse_config
+- BanditsBag
+- find_path
+- util.c
+- BeltOfManyPouches
 - babble_stuff
-- dump_block
-- json
-- parse_pay
+- easterndesert.py
+- check_bin.py
+- Cabinet
 - index_data
 - Session notes, 2026-09-24 / 25: rebuild, Trident removal, housekeeping
-- int_queue
+- CorpseOfADwarvenDefender
 - pr_functions.sh
-- parse_ticks
+- EmptyCarrionCrawlerHead
 - Web front end for Perilous Realms — the working pieces
 - py-json: Perilous Realms world sources to JSONL
-- help_index_element
+- Fireplace
 - Session Transcript (2026-09-18/19)
-- kills_table
-- msg_type
-- .echo
-- _CodedFlagType
+- Fridge
+- GiantClam
+- clock
+- GlowingFrogHead
 - Perilous Realms — Future Architecture
-- u32
+- HugeCloset
 - check_and_restart_pr_server.sh
-- strip.c
-- port_rec
-- txt_q
-- ClumpOfGrass
-- sys
+- LargeBlueClam
+- LargeRedClam
+- special_prog_mobs.py
+- MangledCorpseOfAKobold
+- MoundOfHumanBodies
 - CLAUDE.md
-- ClumpOfGrass_112001
-- ClumpOfGrass_112002
+- Bookcase
+- agatars_keep.py
 - millie_compile.sh
-- ClumpOfGrass_112003
-- ClumpOfGrass_112004
-- ClumpOfGrass_112005
-- ClumpOfGrass_112006
-- ClumpOfGrass_112007
-- ClumpOfGrass_112008
-- ClumpOfGrass_112009
-- ClumpOfGrass_112010
-- ClumpOfGrass_112011
-- ClumpOfGrass_112012
-- MarkOfTheWidow_510
-- ClumpOfGrass_112013
-- ClumpOfGrass_112014
-- SlabOfRubble
-- SlabOfRubble_16512
-- SomeDust
-- pen.py
+- SkexieChest
+- jildons_fields.py
+- SomeFloatingBloatedCorpses
+- SomeRottingBodies
+- midgard_trail.py
+- cfunc.py
+- whip.py
+- apex_level_data
+- halberd.py
+- Save/memory.c
+- tree_node
+- zone.py
+- obj2.py
 - message_type
-- SomeDust_112112
-- SomeDust_112113
-- SomeDust_112114
-- SomeDust_112115
-- SomeDust_112116
-- SomeDust_112117
-- SomeDust_112118
-- SomeDust_112119
-- SomeDust_112120
-- SomeDust_112121
-- SomeDust_112122
-- SomeDust_112123
-- SomeDust_112124
-- SomeDust_112125
-- SomeDust_112126
+- mock_char_data
+- audio.py
+- _CodedFlagType
 - HelmOfTheDragonsARENA
-- SomeDust_112127
-- SomeDust_112128
-- SomeDust_112129
-- BlueDragonHorn
-- ChristmasTree
-- SomeDust_112130
-- SomeDust_112131
-- GlintingSilverBraceletARENA
-- GlintingSilverBraceletTEST
-- LizardmanFetish
-- SmokeyTorch
-- MedallionOfSuffering
-- Staff_13806
-- SomeChainShackles
+- kills_table
 - BeltMadeOfMonstrousHide
-- AnuranBandedPlatemail
-- ArcaneIncineratorSRobe
-- AztazsPowerArmor
-- BlackDragonScaleShirt
-- BloodRedShirt
-- BlueDragonScaleShirt
-- BombadilsBombProofChestPlate
 - BeltOfGoldenDiscs
-- BrassDragonScaleShirt
 - BeltOfTheElements_507
+- BlackAndWhiteSkirtOfMagpieFeathers
+- BlackDragonScaleSkirt
+- BronzeGreaves
+- DragonboneCuisses
 - BeltOfValor
+- FlamingLeggings
+- HeavyBronzeGreaves
+- JumasShinyLegPlates
+- LayeredAndPatchedSteelGreaves
+- LeatherLegWrapsOfSorcery
+- ManaclesOfImprisonment
 - BeltOfWovenAngelFeathers
+- NetherbaneLegPlates
+- PairOfBarnacleEncrustedGreaves
+- PairOfBumblebeePatternedPyjamaBottoms
+- PairOfDrowChainLeggings
+- PairOfGoblinMadeIronGreaves
+- PairOfMetallicLegPlatesARENA
+- PairOfObsidianLegPlates
+- search_data
+- pr-be Classes
+- cli.py
+- ._browse
+- PairOfRedEnamelledSteelGreaves
+- Perilous Realms — pr-stuff
+- PairOfWebCoveredPants
+- .holds_count
+- PairOfWhiteSteelGreaves
 - BroadSilverBelt
 - GirdleOfTheFallen
-- BreastplateOfValor
-- BrightGreenShirt
-- BumblebeePatternedPyjamaTop
-- CheckeredShirt
-- DarkTrollSkinJacket
-- BagOfGreenDragonScales
-- AaITheMagus
-- DragonboneBreastPlate
-- DragonscaleBreastPlate
-- AntiqueBook
-- DragonscaleBreastPlateTEST
-- DrowChainShirt
 - BrassPlaque_41037
 - BrassPlaque_41052
 - BrassPlaque_41059
 - BrassPlaque_41061
-- DwarvenPlateMail
 - ClearPotionRaisesCharismaOnePoint
-- FishScaleRobe
-- ExtraDescription
-- FullSuitOfBoneArmour
-- BrassPlaque_41044
-- DullPurplePotionRaisesLuckOnePoint
-- EoXXIITheLabyrinth
-- GangasGnarlyJacket
-- DaValkyrieOfCups
-- DuValkyrieOfWands
-- GlowingSuitOfBandedMail
-- GreenDragonScaleShirt
-- HeavyStenchcoat
-- BeltOfManyPouches
-- BlackCauldron
-- Bookcase
-- IntricatelyDetailedSilverPlatemail
-- IntricatelyWovenKelpBreastplate
-- IronScalemailShirt
-- LayeredAndPatchedSteelPlatemail
-- DriedWartyToad
-- HoThreeOfSwords
-- LimosChestPlateOfGlory
-- MotherSApron
-- IiVIIIStrength
-- LeatherPouch_16008
-- EquipmentLocker
+- BaKnightOfCups
+- PantsOfTheElves_505
 - HeavyMithrilAnchorCable
-- JuPrincessOfWands
-- MudSplatteredTabard
-- ObsidianChestPlate
-- GlowingFrogHead
-- OldBattledress
-- OldBattlerobe
-- OldDentedAndRustyBreastplate
-- FePrinceOfMirrors
-- NeSevenOfMirrors
-- OldRustySuitOfPlateMail
-- OldSuitOfRustyChainMail
-- PatchedSteelPlatemail
-- LargeChest
-- PondersDiamondChestPlate
-- ProtectorOfTheAngelicAvenger
-- LargeSatchel
-- PurpleWormHide
-- SuitOfPaddedArmor
-- SuitOfQuiltedArmor
-- SilverscaleVestment
-- Four
-- RuneCoveredBreastPlateARENA
-- FuPrinceOfWands
-- SuitOfOrnateWraithMail
-- SuitOfWraithMail
-- WhaleboneBreastplate
-- VestOfFishScales
-- BagOfHolding_16768
-- BanditsBag
+- PatchedSteelGreaves
+- PondersDiamondLegPlate
+- SomeWhiteDragonscaleGreaves
+- SkirtOfIntricatelyDetailedSilverPleats
 - LongSilverChain
-- Cabinet
-- Chest
-- CorpseOfADwarvenDefender
+- SkirtOfValor
 - ObsidianBelt
+- ScalemailLeggings
+- RustyPairOfGreaves
 - SkinOfSespore
-- SturdyLeatherBreastplate
-- RedEnamelledSteelHauberk
-- WhiteSteelBreastplate
+- SomeSilverGreaves
+- SomeSeaweedCoveredSilverGreaves
 - RedLeatherBelt
+- BlueDragonHorn
+- GlintingSilverBraceletARENA
 - WhiteLeatherBelt
-- Fridge
-- GiantClam
-- GoldenAltar
+- GlintingSilverBraceletTEST
+- LizardmanFetish
+- MedallionOfSuffering
+- FePrinceOfMirrors
 - SilverGirdle
+- Staff_13806
+- SomeChainShackles
+- ClumpOfGrass
+- ShinyBelt
+- ClumpOfGrass_112001
+- ClumpOfGrass_112002
+- SmallLoinCloth
+- ClumpOfGrass_112003
+- ClumpOfGrass_112004
+- ClumpOfGrass_112005
+- ClumpOfGrass_112006
+- SetOfGoldenLinks
+- ClumpOfGrass_112007
+- FuPrinceOfWands
+- ClumpOfGrass_112008
+- ClumpOfGrass_112009
+- ClumpOfGrass_112010
+- ClumpOfGrass_112011
+- BagOfHolding_16768
+- RuneCoveredBeltARENA
+- BrassPlaque_41039
+- WhiteDragonscaleBelt
+- BeltPouch_1577
+- BlackCauldron
+- BrassPlaque_41040
+- BrassPlaque_41054
+- ClumpOfGrass_112012
+- ClumpOfGrass_112013
+- ClumpOfGrass_112014
+- BrassPlaque_41085
+- BookOfMagic
+- Chest
+- ChristmasTree
+- DeadBody
+- DriedWartyToad
+- EmptyCarrionCrawlerHead_1687
+- EquipmentLocker
+- GrainSack
 - HolsteredBelt
-- HugeCloset
 - IronBoundChest
 - LargeAltarOfSet
-- LargeBarrel
-- LargeBlueClam
-- TightFittingGreenDragonScaleShirt
-- SaladinsChestPlateMadeFromOldRags
-- TuFourOfWands
+- SlabOfRubble
+- SlabOfRubble_16512
+- LargeChest
 - LargeGreenClam
-- TraditionalBlackDuergarDress
-- RoEightOfSwords
-- WovenKelpBreastplate
-- UiXIXTheSun
-- SahuaginChampionsBreastPlate
+- SomeDust
+- DiValkyrieOfPentacles
+- SomeDust_112112
+- EaXTheWheelOfFortune
+- SomeDust_112113
+- LargeGreyClam
 - LargeLeatherChest
-- LargeRedClam
-- ShinyBelt
+- Eight
+- LeatherBackpack
 - LeatherPouch
-- SmallLoinCloth
-- LongCylindricalTube
-- SetOfGoldenLinks
-- RuneCoveredBeltARENA
-- WhiteDragonscaleBelt
-- AncientSpellPouch
-- SkexieChest
-- BookOfMagic
-- DeadBody
-- DirtCakedSpellPouch
+- LeatherPouch_16008
+- LockedSafe
+- MarkOfTheWidow_510
+- OakRack
+- PizzaBox
+- PouchOfFairyDust
+- SoulStone
+- WoodenChest
+- WoodenWardrobe
 - RowOfArchiveBookcases
-- EmptyCarrionCrawlerHead
-- EmptyCarrionCrawlerHead_1687
-- Fireplace
+- SoldiersDecayingCorpse
+- SomeDust_112114
 - SilverChasedCabinet
-- SilverChasedCabinet_1522
-- GrainSack
+- RosePetal
+- WoodenChest_16037
+- SaltedCorpse
 - Barrel
 - Barrel_6013
 - BarrelOfRainwater
@@ -418,7 +381,7 @@
 - CrackedFountain
 - DecanterOfSaltwater
 - HerbalBrew
-- LeatherBackpack
+- SaltedCorpse_16057
 - LargeStoneWell
 - Mob2LitreSoftDrinkBottle
 - SmallCrucible
@@ -426,63 +389,63 @@
 - SeaWharf
 - SeaBeach
 - ThicketLeafCanteen
-- SaltedCorpse
-- LockedSafe
 - SaltedCorpse_16058
-- IronCrown
 - WretchedHeartOfTheNightHag
 - SmallWickerBasket
 - SmallWickerBasket_5008
 - SmallWickerBasket_5009
 - SmallWickerBasket_5010
-- MangledCorpseOfAKobold
-- MoundOfHumanBodies
-- OakRack
-- BeltPouch_1577
-- PizzaBox
-- ShimmeringMaskOfTrueNight_107012
-- PouchOfFairyDust
-- SmallMushroom
-- AlbinoBeholderCentralEye
-- ArchonsLantern
-- BeautifulRedRose
-- BejeweledRod
-- Bubble
-- DamplyLitCrystal
-- SilverCrown_16061
-- EmperorBeholderCentralEye
-- FetidAndDiseasedHeart
-- FireBeetleHusk
-- GlowingGland
-- GlowingLeftEyeOfTheNightHag
-- GlowingRightEyeOfTheNightHag
-- GlowingSphereOfFlame
-- GreenBeholderCentralEye
-- HoodedBrassLantern
+- TreasureChest
+- SomeDust_112115
+- SomeDust_112116
+- SomeDust_112117
+- SomeDust_112118
+- BeautifulLargeStatueOfMaleria
+- SomeDust_112119
+- SomeDust_112120
+- BarOfAdamantium
+- SomeDust_112121
+- BarOfGold_1511
+- BarOfMithril
+- BarOfSilver
+- BlackPearl_16759
+- SomeDust_112122
+- SomeDust_112123
+- SomeDust_112124
+- SomeDust_112125
+- SomeDust_112126
+- SomeDust_112127
+- SomeDust_112128
+- SomeDust_112129
+- SomeDust_112130
+- SomeDust_112131
+- SmokeyTorch
+- BandOfAngelicHeroism
+- BandOfAngelicPurity
 - IaVITheLovers
-- IronSceptre
+- Bracelet
 - IoXIJustice
-- LightOfTheAngelicAvenger
-- LongBlackStick_6507
-- NightWatchmansLamp
+- BraceletOfAncientWhaleBone
+- BraceletOfBirdSkulls
+- BraceletOfBlackDeath
 - JaPrincessOfCups
-- OchreBeholderCentralEye
-- OrbOfDimensions
-- OrbOfTheDeepSea
-- Pearl
-- LargeGreyClam
-- PurpleBeholderCentralEye
-- PzaltonSEye
-- SoulStone
-- NeatlySignedEnchantedGuestBook
-- Torch_16039
-- RubyRedEye
-- YellowBeholderCentralEye
-- WoodenChest
-- WoodenWardrobe
-- BlackOnyxRingARENA
-- SomeFloatingBloatedCorpses
-- SomeRottingBodies
+- BraceletOfYellowBone
+- BracersOfHadal
+- ChainsOfTheLightbringer
+- CrystallineBracelet
+- DragonboneVambrace
+- FettersOfImprisonment
+- FlamingBraceletARENA
+- SilverLaurels
+- BrilliantSapphire
+- GlintingSilverBracelet
+- GlossyBloodyBracelet
+- GoldenBracelet
+- IvoryBracelet
+- LargeWraithBand
+- DeepBlueLapisLazuli
+- LinkOfThePit
+- MarksBlackBracelet
 - ArtemisSandals
 - BandedLeatherBoots
 - BootsOfStealth
@@ -512,170 +475,170 @@
 - PairOfStrongBlackBootsCoveredInBucklesAndStraps
 - PairOfWaspHideShoes
 - PairOfWhiteLeatherBoots
-- SoldiersDecayingCorpse
+- MithrilBracelet
 - PairSealFlippers
-- RosePetal
+- WraithBand
 - PatchedSteelBoots
 - RubberBoots
 - SocksOfSilence_508
 - RustyPairOfSabaton
 - SabatonsOfTheDwarvenDefender
-- WoodenChest_16037
-- SaltedCorpse_16057
-- TreasureChest
-- BrassKnuckles
-- DragonboneGauntlets
-- DwarvenGloves
-- MagicalEyeglass
-- GauntletsOfThePit
-- GauntletsOfTheShark
-- GauntletsOfValor
-- GlovesOfAssassination_501
-- GlovesOfTheEverDark
-- GoldenCrown
-- GlovesOfTheLivingDead
-- GoldenGlovesOfMeditation
-- LayeredAndPatchedSteelGauntlets
-- PairOfSpectacles
-- SilverLaurels
-- BlackAndWhiteSkirtOfMagpieFeathers
+- SpiderBracelet
+- ShinyGemstoneBracelet
+- AncientMithrilFigurineOfAShark
+- GlowingTetrahedron
+- DiamondGem
+- DropOfCelestialBlood
+- DropOfCelestialBlood_4257
+- HeartShapedMedallion
+- HiThreeOfPentacles
+- DropOfCelestialBlood_4258
+- IIITheEmpress
+- DropOfCelestialBlood_4259
+- ArchonsTrumpet
+- DropOfCelestialBlood_4260
+- DropOfCelestialBlood_4261
+- Drum
+- BeautifulSilverFiligreeSpider
+- ChaliceOfNasis
+- EpirusBow
 - AeIIITheEmpress
-- PairOfDrowChainGauntlets
+- JiPrincessOfPentacles
 - AiIIThePriestess
 - AlphaOfCups
 - AoIVTheEmperor
-- PairOfFrogSkinGloves
+- FieryGreenEmerald
 - AuVTheHierophant
-- BandOfAngelicHeroism
-- AquaPotionRaisesWisdomOnePoint
+- Knave12
+- Knight16
 - BiKnightOfPentacles
-- BlackDragonScaleSkirt
-- BronzeGreaves
+- EyeOfAWraithSpider
+- FragmentOfShadows
 - BoKnightOfSwords
-- DragonboneCuisses
-- FlamingLeggings
-- BrassPlaque
-- BrassPlaque_41033
+- GlowingMithrilBar
+- GoblinMedicinePouch
+- FlamingGauntlets
+- GlitteringDiamond
 - BrassPlaque_41034
 - BrassPlaque_41035
 - SilverFiligreeHairnet
-- HeavyBronzeGreaves
+- HeartOfTheSerpent
 - BrassPlaque_41041
 - BrassPlaque_41038
-- JumasShinyLegPlates
-- LayeredAndPatchedSteelGreaves
-- BrassPlaque_41042
-- BrassPlaque_41046
-- LeatherLegWrapsOfSorcery
+- DirtCakedSpellPouch
+- GoldenAltar
+- GoldNugget
+- Harp
+- AlbinoBeholderCentralEye
 - BrassPlaque_41048
 - BrassPlaque_41049
-- BrassPlaque_41050
+- HugeDiamond
 - BrassPlaque_41051
 - BrassPlaque_41032
-- ManaclesOfImprisonment
+- LargeBarrel
 - BrassPlaque_41047
-- BandOfAngelicPurity
+- LargeSign
 - BrassPlaque_41057
 - BrassPlaque_41053
 - BrassPlaque_41056
 - BrassPlaque_41062
 - BrassPlaque_41063
 - BrassPlaque_41064
-- BrassPlaque_41058
+- IvoryGoldBracelet
 - BrassPlaque_41066
-- NetherbaneLegPlates
-- BuKnightOfWands
-- Bracelet
-- test_obj2_commands.py
+- LargeSatchel
+- JewelOfTheSea
+- LargeGoldNugget
+- LargeRuby_5026
 - DeValkyrieOfMirrors
 - DoValkyrieOfSwords
 - BrassPlaque_41060
-- BraceletOfAncientWhaleBone
-- BrassPlaque_41065
-- PairOfBarnacleEncrustedGreaves
-- BraceletOfBirdSkulls
+- MidgardBakeryOven
+- Lute
+- LongCylindricalTube
+- Mandolin_16024
 - EiXIITheHangedMan
-- PairOfBumblebeePatternedPyjamaBottoms
-- PairOfDrowChainLeggings
+- ArchonsLantern
+- SilverChasedCabinet_1522
 - FaPrinceOfCups
 - FiPrinceOfPentacles
 - FireStone
-- BraceletOfBlackDeath
+- MoSixOfSwords
 - EAlphaOfMirrors
-- PairOfGoblinMadeIronGreaves
+- SmallMushroom
 - GaQueenOfCups
 - GeQueenOfMirrors
 - GiQueenOfPentacles
-- PairOfMetallicLegPlatesARENA
+- BeautifulRedRose
 - EuXIVTemperance
-- GuQueenOfWands
-- PairOfObsidianLegPlates
+- SilverGoldRing
+- BejeweledRod
 - EyeOfTheNewt
 - HeThreeOfMirrors
-- PairOfRedEnamelledSteelGreaves
-- FoPrinceOfSwords
+- Bubble
+- WornAndDentedRing
 - HuThreeOfWands
-- BraceletOfYellowBone
-- PairOfWebCoveredPants
-- PairOfWhiteSteelGreaves
-- PantsOfTheElves_505
+- MountingSpike
+- BrassKnuckles
+- DragonboneGauntlets
+- DwarvenGloves
 - IuVIITheChariot
-- PatchedSteelGreaves
-- PondersDiamondLegPlate
-- SomeWhiteDragonscaleGreaves
-- SkirtOfIntricatelyDetailedSilverPleats
-- SkirtOfValor
-- ScalemailLeggings
+- GauntletsOfThePit
+- GauntletsOfTheShark
+- GauntletsOfValor
+- GlovesOfAssassination_501
+- GlovesOfTheEverDark
+- GlovesOfTheLivingDead
 - KiAceOfPentacles
-- RustyPairOfGreaves
+- GoldenGlovesOfMeditation
 - KoAceOfSwords
 - KuAceOfWands
-- IeIXTheHermit
-- SomeSilverGreaves
-- SomeSeaweedCoveredSilverGreaves
-- ShapelessHat
-- PairOfIronGauntlets
+- NaSevenOfCups
+- LayeredAndPatchedSteelGauntlets
+- PairOfDrowChainGauntlets
+- Illuminomicon
+- RuneEngravedCylinder
 - LongGrayBranch_6105
-- PairOfJeweledGauntletsARENA
-- PairOfObsidianGauntlets
-- PairOfRedEnamelledSteelGauntlets
+- OiXVITheTower
+- Omega11
+- RuneEngravedCylinder_4228
 - MeSixOfMirrors
-- PairOfRustyIronGauntlets
-- BracersOfHadal
-- PairOfWhiteSteelGauntlets
+- PeFiveOfMirrors
+- RewardToken
+- RewardToken_4241
 - MuSixOfWands
-- PatchedSteelGauntlets
-- SiqixisasGloves
+- RewardToken_4242
+- RewardToken_4243
 - JePrincessOfMirrors
 - NoSevenOfSwords
 - NuSevenOfWands
 - OAlphaOfSwords
 - OeXVIITheStar
-- SomeFingerlessLacyGloves
-- JoPrincessOfSwords
+- RewardToken_4244
+- RewardToken_4245
 - KaAceOfCups
 - OuXXIVCharity
 - KeAceOfMirrors
-- RustyPairOfGauntlets
-- ShimmeringSilkGloves
+- RaEightOfCups
+- TinyPairOfWings
 - PiFiveOfPentacles
 - PoFiveOfSwords
 - PoisonSpike
-- BeautifulSilverFiligreeSpider
-- EpirusBow
+- ScaryMask
+- SmallMoonstone
 - ZapStone
-- EyeOfAWraithSpider
-- FragmentOfShadows
-- Illuminomicon
-- ImperialsRock
-- ChainsOfTheLightbringer
+- SmallJasperStone
+- StatueOfPriscilla
+- SolidGoldTooth
+- ReedFlute
+- SilverMirror
 - LeNineOfMirrors
 - LoNineOfSwords
-- LockOfLankSlimeyBlackHair
+- PairOfFrogSkinGloves
 - UAlphaOfWands
-- LuNineOfWands
+- Sitar
 - BlackCross
-- MaSixOfCups
+- SetOfSpoons
 - BlackStaff
 - MiSixOfPentacles
 - TaFourOfCups
@@ -689,7 +652,7 @@
 - SceptreOfTheDragonborneTEST
 - NiSevenOfPentacles
 - WoTenOfSwords
-- WuTenOfWands
+- SilverBell
 - SceptreOfTheDragonborne
 - YiOmegaOfPentacles
 - YeOmegaOfMirrors
@@ -700,45 +663,86 @@
 - OoXXIIIPrudence
 - RedwoodStaff
 - RedOakStaff
-- CrystallineBracelet
+- PairOfIronGauntlets
 - PaFiveOfCups
 - ZuKnaveOfWands
 - RunedStaff
 - WhiteCross
-- DragonboneVambrace
-- FettersOfImprisonment
+- PairOfJeweledGauntletsARENA
+- PairOfObsidianGauntlets
 - Signpost_303
-- FlamingBraceletARENA
-- GlintingSilverBracelet
-- GlossyBloodyBracelet
+- PairOfRedEnamelledSteelGauntlets
+- PairOfRustyIronGauntlets
+- PairOfWhiteSteelGauntlets
 - PuFiveOfWands
 - FrostStone
-- GoldenBracelet
+- SmallDiamond_16041
 - Signpost_306
-- IvoryBracelet
-- LargeWraithBand
-- LinkOfThePit
-- MarksBlackBracelet
-- MithrilBracelet
-- WraithBand
-- SpiderBracelet
-- ShinyGemstoneBracelet
-- Necronomicon
-- RodOfReigning
-- CommonTombKey
-- RustyKey
-- RoyalTombKey
+- BrassPlaque_41044
+- DaValkyrieOfCups
+- DuValkyrieOfWands
+- EoXXIITheLabyrinth
+- TigerJewel
+- HoThreeOfSwords
+- IeIXTheHermit
+- IiVIIIStrength
+- JuPrincessOfWands
+- NeSevenOfMirrors
+- RedEyedJewel
+- SpirallingBanister
+- ImperialsRock
 - OaXVTheDevil
-- StrangeKey
+- LockOfLankSlimeyBlackHair
+- NeatlySignedEnchantedGuestBook
+- XIITheHangedMan
+- Necronomicon
+- SaTwoOfCups
+- TuFourOfWands
+- RoEightOfSwords
+- OneOfTheHeadsOfAHydra
+- RabbitSFoot
+- RodOfReigning
+- WardMajor
+- VITheLovers
+- VIITheChariot
 - pr-be Clock
-- LargeWaterbed
-- XXIITheLabyrinth
+- WardMajorARENA
+- XTheWheelOfFortune
+- CircletOfShadows
+- DragonboneBascinet
+- XIVTemperance
+- MarcosSCap
+- SmallPaddedHelmet
+- XIXTheSun
+- AshenWand
+- BrownElementalWand
+- EbonyWand
+- GlassWand
+- GreenElementalWand
+- IvoryWand
+- MagicalEyeglass
+- MetalWand
+- PlatinumWand
+- SparklingWhiteWand
+- WandOfFireballs
+- XTCGoggles
+- XXITheWorld
+- XXIIIPrudence
+- WizardSHat_16518
+- RiEightOfPentacles
+- UaXVIIITheMoon
+- UeXXJudgement
+- ZoKnaveOfSwords
 - StatueOfAShepherd
 - SiTwoOfPentacles
+- VaKingOfCups
 - BeKnightOfMirrors
 - SeTwoOfMirrors
-- SoTwoOfSwords
+- RustyOldHelmet
 - TeFourOfMirrors
+- AmuletOfBone
+- Signpost_308
+- Wheelbarrow
 - RuEightOfWands
 - WaTenOfCups
 - WiTenOfPentacles
@@ -746,13 +750,17 @@
 - YaOmegaOfCups
 - YoOmegaOfSwords
 - YuOmegaOfWands
+- SkullOfTiamat
 - ZaKnaveOfCups
 - ZeKnaveOfMirrors
-- Prince14
+- PatchedSteelGauntlets
 - VeKingOfMirrors
 - VuKingOfWands
-- SpirallingBanister
-- RedPotionRaisesStrengthOnePoint
+- SiqixisasGloves
+- SomeFingerlessLacyGloves
+- RustyPairOfGauntlets
+- ShimmeringSilkGloves
+- DamplyLitCrystal
 - BandsOfBathyal
 - BarbarianMuscleBand
 - BracersOfDefense
@@ -762,7 +770,7 @@
 - LayeredAndPatchedSteelBracers
 - MournasSleevesOfDamage
 - PairOfDrowChainSleeves
-- BarOfAdamantium
+- EmperorBeholderCentralEye
 - PairOfLooseKnitSleeves
 - PairOfObsidianArmPlates
 - PairOfOrnamentalSleeves
@@ -771,7 +779,7 @@
 - PairOfWhiteDragonscaleSleeves
 - PairOfWhiteSteelBracers
 - PatchedSteelSleeves
-- BarOfGold_1511
+- FetidAndDiseasedHeart
 - PaudronsOfValor
 - QuicklingBracers
 - SleevesOfStalking_504
@@ -780,33 +788,33 @@
 - RustyPairOfVambrace
 - TrollSkinBracers
 - SilverscalePaudron
-- BarOfMithril
-- BarOfSilver
-- BlackPearl_16759
-- BrilliantSapphire
-- DeepBlueLapisLazuli
-- DiamondGem
-- DropOfCelestialBlood
-- BeautifulLargeStatueOfMaleria
-- DropOfCelestialBlood_4257
-- DropOfCelestialBlood_4258
+- FireBeetleHusk
+- GlowingGland
+- GlowingLeftEyeOfTheNightHag
+- GlowingRightEyeOfTheNightHag
+- GlowingSphereOfFlame
+- GreenBeholderCentralEye
+- HoodedBrassLantern
+- IronSceptre
+- LightOfTheAngelicAvenger
+- LongBlackStick_6507
 - BrassPlaque_41036
-- DropOfCelestialBlood_4259
-- DropOfCelestialBlood_4260
-- DropOfCelestialBlood_4261
+- NightWatchmansLamp
+- OchreBeholderCentralEye
+- OrbOfDimensions
 - BrassPlaque_41043
-- Drum
-- FieryGreenEmerald
-- FlamingGauntlets
-- GlitteringDiamond
-- GoldNugget
-- Harp
-- HugeDiamond
-- IvoryGoldBracelet
-- JewelOfTheSea
-- LargeGoldNugget
-- LargeRuby_5026
-- Lute
+- OrbOfTheDeepSea
+- Pearl
+- PurpleBeholderCentralEye
+- PzaltonSEye
+- Torch_16039
+- RubyRedEye
+- BlackAmulet
+- YellowBeholderCentralEye
+- BrownCloak
+- DiamondNecklace
+- DragonboneAventail
+- FingerBoneNecklace
 - BrassRing
 - MarbleRing
 - OnyxBracelet_1588
@@ -817,111 +825,18 @@
 - TitaniumRing_238
 - SigilOfHouseMisraria
 - SmallEmeraldRingARENA
-- Mandolin_16024
-- SilverGoldRing
-- WornAndDentedRing
-- RuneEngravedCylinder
-- LiNineOfPentacles
-- RuneEngravedCylinder_4228
-- RewardToken
-- RewardToken_4241
-- RewardToken_4242
-- RewardToken_4243
-- BrassPlaque_41045
-- BrassPlaque_41055
-- RewardToken_4244
-- RewardToken_4245
-- TinyPairOfWings
-- SmallMoonstone
-- SmallJasperStone
-- SolidGoldTooth
-- ReedFlute
-- SilverMirror
-- Sitar
-- SetOfSpoons
-- SilverBell
-- SmallDiamond_16041
-- TigerJewel
-- RedEyedJewel
-- WhitePotionRaisesConstitutionOnePoint
-- WardMinor
-- PotionGlobeBottle
-- SparklingWhiteWand
-- Six
-- Valkyrie15
-- EmeraldBracelet
-- EmeraldBraceletARENA
-- LongGreyCloak
-- XIITheHangedMan
-- TalismanDBalor
-- AshenWand
-- WhiteGoldBraceletARENA
-- BlackenedWand
-- SailorSCompass
-- WhiteGoldBracelet
-- SmallEmeraldRing
-- py-pr/README.md
-- backup_full.sh
-- backup_players.sh
-- cleanup_core.sh
-- load_players_from_last_backup.sh
-- scripts/millie_compile.sh
-- Uniform Persistence Layer
-- pr-be
-- py-json
-- py-pr
-- BlackRod
-- US Debt Database
-- Session View (Cursor)
-- Zone Syntax Parser
-- pr3 Server
-- BlackWand
-- BlueElementalWand
-- EeXIIIDeath
-- BrownElementalWand
-- DarkMaroonWand
-- Other
-- DullGrayWand
-- EbonyWand
-- HaThreeOfCups
-- FrozenWand
-- GlassWand
-- LaNineOfCups
-- XVITheTower
-- GreenElementalWand
-- IvoryWand
-- OrbOfTheNull
-- LittleDrummerStatue
-- MagicalWand
-- MetalWand
-- MulticolouredWand
-- PlatinumWand
-- SuTwoOfWands
-- WandOfGreenDragonScales
-- WandOfBlueDragonScales
-- ThornyWand
-- XVIITheStar
-- RedElementalWand
-- WoodenStick
-- WandOfFireballs
-- SaTwoOfCups
-- ToFourOfSwords
-- ReEightOfMirrors
-- UuXXITheWorld
-- ViKingOfPentacles
-- TiFourOfPentacles
-- Signpost_304
-- ZiKnaveOfPentacles
-- Signpost_305
-- VoKingOfSwords
-- Signpost_307
+- GoblinMadeIronGorget
+- GoldenNecklace
 - Argus
 - Buckler
+- LiNineOfPentacles
 - DamOfTheDeep
 - DragonboneShield
 - DrowShield
 - FireantCarapice
 - GlassShield
+- BrassPlaque_41045
+- BrassPlaque_41055
 - HeavyBronzeShield
 - HugeGoblinMadeIronShield
 - HugeShield
@@ -940,6 +855,152 @@
 - RoughWoodenShield
 - SilverShieldARENA
 - WraithShield
+- PotionGlobeBottle
+- GypsyMedallion
+- ShroudedCloak
+- RedLeatherCloak
+- WhiteLeatherCloak
+- SilverNecklace
+- SeaweedNecklace
+- Valkyrie15
+- AaITheMagus
+- Ace
+- EmeraldBracelet
+- EmeraldBraceletARENA
+- LongGreyCloak
+- Alpha0
+- AntiqueBook
+- AquaPotionRaisesWisdomOnePoint
+- BluePotionRaisesIntelligenceOnePoint
+- Brace
+- TalismanDBalor
+- BrassPlaque
+- WhiteGoldBraceletARENA
+- BlackenedWand
+- SailorSCompass
+- WhiteGoldBracelet
+- SmallEmeraldRing
+- py-pr/README.md
+- backup_full.sh
+- backup_players.sh
+- cleanup_core.sh
+- load_players_from_last_backup.sh
+- scripts/millie_compile.sh
+- Uniform Persistence Layer
+- pr-be
+- py-json
+- py-pr
+- BlackRod
+- BrassPlaque_41033
+- US Debt Database
+- Session View (Cursor)
+- Zone Syntax Parser
+- pr3 Server
+- BlackWand
+- BlueElementalWand
+- EeXIIIDeath
+- BrassPlaque_41042
+- DarkMaroonWand
+- items/other.py
+- DullGrayWand
+- BrassPlaque_41046
+- HaThreeOfCups
+- FrozenWand
+- BrassPlaque_41050
+- LaNineOfCups
+- BrassPlaque_41058
+- BrassPlaque_41065
+- BuKnightOfWands
+- OrbOfTheNull
+- LittleDrummerStatue
+- MagicalWand
+- BunchOfStakes
+- MulticolouredWand
+- Cog
+- SuTwoOfWands
+- WandOfGreenDragonScales
+- WandOfBlueDragonScales
+- ThornyWand
+- CoilOfRope
+- RedElementalWand
+- WoodenStick
+- DullPurplePotionRaisesLuckOnePoint
+- EyeOfTheGuardian
+- Five
+- FoPrinceOfSwords
+- Four
+- FrameOfProtection
+- ToFourOfSwords
+- ReEightOfMirrors
+- UuXXITheWorld
+- GlowingDarkBlueCrystal
+- ViKingOfPentacles
+- TiFourOfPentacles
+- GlowingLightBlueCrystal
+- Signpost_304
+- ZiKnaveOfPentacles
+- GlowingRedCrystal
+- GoldPlatedTankard
+- GreenPotionRaisesDexterityOnePoint
+- VoKingOfSwords
+- GuQueenOfWands
+- HeartOfTheMidnightThicket
+- Signpost_307
+- IAlphaOfPentacles
+- IIThePriestess
+- ITheMagus
+- IVTheEmperor
+- IXTheHermit
+- JoPrincessOfSwords
+- King18
+- LuNineOfWands
+- MarkOfTheMonksOfAgatar_2206
+- MaSixOfCups
+- Mob0TheFool
+- Nine
+- OrbOfNuahlon
+- PerfectPearl
+- PieceOfGraniteRock
+- PrimitiveScarecrow
+- Prince14
+- Princess13
+- Queen17
+- RobeOfTheMonksOfAgatar
+- RedPotionRaisesStrengthOnePoint
+- WhitePotionRaisesConstitutionOnePoint
+- StaffOfMactans
+- StaffOfJudgement
+- WardMinor
+- Seashell
+- Two
+- Three
+- Six
+- Seven
+- Ten
+- VTheHierophant
+- VIIIStrength
+- XIJustice
+- XIIIDeath
+- XVTheDevil
+- XVITheTower
+- XVIITheStar
+- XVIIITheMoon
+- XXJudgement
+- XXIITheLabyrinth
+- XXIVCharity
+- SoTwoOfSwords
+- WuTenOfWands
+- UiXIXTheSun
+- Signpost_302
+- Signpost_305
+- BlackOnyxRingARENA
+- BlackOnyxRingTEST
+- CrystalRingARENA
+- EmeraldRing_16767
+- GoldenRingOfTwistedIvyLeaves
+- IronRing
+- TitaniumRing_16730
+- SilverWeddingRingWithAHeartShapedDiamond
 
 ## God Nodes (most connected - your core abstractions)
 1. `Dice` - 4301 edges
@@ -977,67 +1038,67 @@
 - **Python Rewrite Core Architecture** — pr_be_classes, pr_be_store, pr_be_cache, pr_be_clock [INFERRED 0.85]
 - **Trident Removal Impact** — src_pr3, trident_encryption_layer, src_notes_20260924rebuildandtridentremoval [INFERRED 0.90]
 
-## Communities (936 total, 746 thin omitted)
+## Communities (1002 total, 808 thin omitted)
 
 ### Community 0 - "BodyPartDefense"
-Cohesion: 0.00
-Nodes (790): Mob, KitchenGhost, YoungMonkOfAgatar, AncientBeetle, Anhinga, AnnoyedCamper, ArmyAnt, BaboonKing (+782 more)
+Cohesion: 0.01
+Nodes (672): Mob, ArchMagi, ArchWizard, Balrog, BalrogDragon, Bishop, BlackSlayer, ClericTrainee (+664 more)
 
 ### Community 1 - "Dice"
-Cohesion: 0.00
-Nodes (821): Monster, DarkGuardian, DeepDarkness, DullDarkness, GreenSlime, HauntedSoul, SoullessGuardian, WitheredSpirit (+813 more)
-
-### Community 2 - "BodyPartDefense"
 Cohesion: 0.01
-Nodes (568): Banker, Guildmaster, Healer, Shopkeeper, Storyteller, AbbotOfAgatar, ClericFromAgatarSOrder, GuardianWarrior (+560 more)
+Nodes (653): Monster, Aboleth, AdultNightcrawler, AlvynGallaxAMadman, Amblypygi, AmorphousBlob, AnimatedSuitOfArmor, Aquatic (+645 more)
+
+### Community 2 - "Sex"
+Cohesion: 0.01
+Nodes (348): Apollo, Ariadne, Artemis, Dionysus, Leto, Zeus, HonorarySisterDaethieUlaven, LillithLhalabax (+340 more)
 
 ### Community 3 - "structs.h"
 Cohesion: 0.01
-Nodes (298): 1. Survey of the parsing routines, 3. Feasibility of JSONL per type, The binary record format (the core of everything), The compilers that produce the binary files, What this means, board(), board_display_msg(), board_remove_msg() (+290 more)
+Nodes (337): 1. Survey of the parsing routines, 2. Runtime structures, 3. Feasibility of JSONL per type, 4. rooms.py, 7. Players and accounts, 8. Git housekeeping, 9. Later in the session (continued after the first commit round), Loaders, grouped by what they read (+329 more)
 
-### Community 4 - "execute"
-Cohesion: 0.02
-Nodes (150): Clock, Scheduled, execute(), find_command(), use_engine(), use_weather(), Engine, loop() (+142 more)
+### Community 4 - "Connection"
+Cohesion: 0.03
+Nodes (33): pool(), Connection, Game, _dollars(), Login, _parse_name(), character_status(), _code() (+25 more)
 
 ### Community 5 - "obj_data"
 Cohesion: 0.02
-Nodes (462): 5. graphify, do_mat(), purge_one_obj(), do_aid(), send_to_char(), FindAnAttacker(), mob_attack(), funcp (+454 more)
+Nodes (452): 5. graphify, do_mat(), purge_one_obj(), do_aid(), send_to_char(), FindAnAttacker(), funcp, obj_data (+444 more)
 
 ### Community 6 - "spells.py"
 Cohesion: 0.01
-Nodes (316): buff(), sharpen(), resist_elemental(), Change, Effect, Thresholds, Item, _trap_hurt() (+308 more)
+Nodes (263): _is_spell(), resist_elemental(), _trap_hurt(), _trap_sleep(), ScrollOfRecall, AffectBit, Element, Spell (+255 more)
 
 ### Community 7 - "WearFlag"
 Cohesion: 0.01
-Nodes (313): Key, AdmantiumTowerKey, AppleColouredKey, BarbWireKey, BasementKey, BeigeKey, BigtopTicket, BlackKey (+305 more)
+Nodes (318): Key, AdmantiumTowerKey, AppleColouredKey, BarbWireKey, BasementKey, BeigeKey, BigtopTicket, BlackKey (+310 more)
 
 ### Community 8 - "char_data"
 Cohesion: 0.01
-Nodes (339): do_emote(), do_shout(), shoutf(), FindVictim(), char_data, account, account_name, act (+331 more)
+Nodes (347): do_beep(), do_cls(), do_reset(), shoutf(), reset_time(), special_boot_check(), FindAnyVictim(), char_data (+339 more)
 
 ### Community 9 - "BodyPartDefense"
 Cohesion: 0.01
-Nodes (435): Citizen, Arachnos, BirdSpider, Donjonkeeper, DroneSpider, ElderDragonWormkin, EtherealSpider, Guardian (+427 more)
+Nodes (330): Citizen, PairOfMedics, Mortician, AbdulTheArmorer, AhkeemTheTailor, AirElemental, AirElemental_3159, AlBoggins (+322 more)
 
-### Community 10 - "Condition"
-Cohesion: 0.12
-Nodes (17): Messages, Totals, Condition, buff(), clock(), hero(), test_bits_and_quiet_and_override(), test_caps_apply_on_read_not_on_write() (+9 more)
+### Community 10 - "Effect"
+Cohesion: 0.04
+Nodes (73): buff(), sharpen(), Change, Effect, Messages, Thresholds, Totals, ApplyLocation (+65 more)
 
 ### Community 11 - "RaceName"
 Cohesion: 0.01
-Nodes (394): BattleMaster, Bull, Chicken, ChicUrbanite, CountryBumpkin, Cow, DwarvenPrince, ElvenWarrior (+386 more)
+Nodes (277): Assassin, Badger, Bandit, Berserker, BurdenedTrader, CloakedFigure, GrassSnake, GreyDragon (+269 more)
 
 ### Community 12 - "act"
 Cohesion: 0.04
-Nodes (304): berserk_setBerserk(), berserk_setRecover(), do_berserk(), do_hitall(), do_throw(), do_consider(), gain_apex_points(), get_spell_or_skill_name() (+296 more)
+Nodes (258): berserk_setBerserk(), berserk_setRecover(), do_berserk(), do_consider(), gain_apex_points(), get_spell_or_skill_name(), set_mock(), actf() (+250 more)
 
 ### Community 13 - "number"
-Cohesion: 0.02
-Nodes (12): _abilities_by_name(), stacks(), stacks(), _spell_kind(), fireshield_burns(), _is_spell(), resolve_damage(), _skills() (+4 more)
+Cohesion: 0.03
+Nodes (13): _abilities_by_name(), stacks(), stacks(), pull(), _spell_kind(), ability_name(), damage_equipment(), fireshield_burns() (+5 more)
 
-### Community 14 - "racial_info"
-Cohesion: 0.06
-Nodes (32): racial_info, abbrev, adj, form, hate, height, immune, intrinsic (+24 more)
+### Community 14 - "typing"
+Cohesion: 0.01
+Nodes (288): Banker, Guildmaster, Healer, Shopkeeper, Storyteller, Arachnos, BirdSpider, Donjonkeeper (+280 more)
 
 ### Community 15 - "food.py"
 Cohesion: 0.01
@@ -1045,117 +1106,121 @@ Nodes (226): Food, AlmondJoyTMBar, ApplePie, ArturianShapedCookie, BagOfChips, B
 
 ### Community 16 - "Material"
 Cohesion: 0.02
-Nodes (232): Helmet, AdamantiumHelmet, AncientForgedSteelCrown, AncientForgedSteelHelmet, AncientGlowingMithrilHelmet, AntQueenSHead, Aquahelmet, ArturianSFestiveBobbleHat (+224 more)
+Nodes (231): Helmet, AdamantiumHelmet, AncientForgedSteelCrown, AncientForgedSteelHelmet, AncientGlowingMithrilHelmet, AntQueenSHead, Aquahelmet, ArturianSFestiveBobbleHat (+223 more)
 
 ### Community 17 - "necklace.py"
-Cohesion: 0.01
-Nodes (198): Necklace, AeonCloak, AmberPendant, Amulet, Amulet_2123, Amulet_2194, Amulet_2195, AmuletOfBone (+190 more)
+Cohesion: 0.02
+Nodes (185): Necklace, AeonCloak, AmberPendant, Amulet, Amulet_2123, Amulet_2194, Amulet_2195, AmuletOfBrown (+177 more)
 
-### Community 18 - "midgardmuseum.py"
-Cohesion: 0.01
-Nodes (114): AdultTourist, AngryWargTrainer, AnimatedSkeleton_41034, Archer_41051, BachelorSkexie, BeautifulMistress, BigRedBeholder, BloodRaptor (+106 more)
+### Community 18 - "Zone/parser.c"
+Cohesion: 0.09
+Nodes (29): main(), yywrap(), if(), input(), yy_create_buffer(), yy_delete_buffer(), yy_flush_buffer(), yy_get_next_buffer() (+21 more)
 
 ### Community 19 - "ObjectFlag"
 Cohesion: 0.03
-Nodes (175): Handheld, AncientMithrilFigurineOfAShark, AngelicRod, ArchonsTrumpet, AuorStuffie, BerkStuffie, BlackAndGoldRod, BlackWaspQueenStuffie (+167 more)
+Nodes (125): Handheld, AngelicRod, AuorStuffie, BlackAndGoldRod, BrokenSpyglass, BronzeBadgeWithTheNumber2StitchedUponIt, BronzeBadgeWithTheNumber3StitchedUponIt, BronzeBadgeWithTheNumber4StitchedUponIt (+117 more)
 
 ### Community 20 - "Rarity"
-Cohesion: 0.02
-Nodes (153): Ring, DwarvenSteelAxe, TemperedSteelAxe, AshenJavelin, BloodEncrustedTrident, Warsinger, AjakanSSignet, AmberRing (+145 more)
-
-### Community 21 - "cmds3.c"
 Cohesion: 0.03
-Nodes (196): Loaders, grouped by what they read, show_board(), bprintf(), do_entrances(), do_form(), do_auction(), do_gossip(), is_granted() (+188 more)
+Nodes (145): Ring, AjakanSSignet, AmberRing, ArgSRingOfGrunting, ArgSRingOfSlammingOpponents, BlackDemonicRing, BlackenedSilverRing, BlackKnightSRing (+137 more)
 
-### Community 22 - "abyss.py"
-Cohesion: 0.03
-Nodes (64): ArchMagi, ArchWizard, Balrog, BalrogDragon, Bishop, BlackSlayer, ClericTrainee, CrimsonDeath (+56 more)
+### Community 21 - "cmds1.c"
+Cohesion: 0.04
+Nodes (91): calc_average_weapon_damage(), calc_damage_reduction_rating(), calc_weapon_rating(), clear_away(), ComputeHashValueForKey(), CreateRoomFromEntrance(), CreateRoomWithFrame(), do_away() (+83 more)
+
+### Community 22 - "ClassName"
+Cohesion: 0.01
+Nodes (198): BattleMaster, Bull, Chicken, ChicUrbanite, CountryBumpkin, Cow, DwarvenPrince, ElvenWarrior (+190 more)
 
 ### Community 23 - "Money"
 Cohesion: 0.02
 Nodes (54): Money, AdinaTreasure, BigPileOfCoins, BigPileOfGoldCoins, BigPileOfGoldCoins_6808, BlueFrogTreasure, DragonSHoard, DragonsTreasure (+46 more)
 
-### Community 24 - "characters.py"
-Cohesion: 0.01
-Nodes (172): Canonical JSONL, Identity, MongoDB store, Persisted things the extractor covers beyond the world files, pr-be: the Perilous Realms back end, _apply_average(), _char_condition(), _condition_number() (+164 more)
-
-### Community 25 - "char_to_room"
+### Community 24 - "skills.py"
 Cohesion: 0.04
-Nodes (120): bountyhunter(), do_at(), do_goto(), purge_one_room(), do_touch(), completely_cleanout_room(), reset_door(), add_event() (+112 more)
+Nodes (101): Pool, Ability, Skill, AdvancedBackstabSkill, AdvancedBashSkill, AdvancedHideSkill, AdvancedKickSkill, AdvancedPickLockSkill (+93 more)
+
+### Community 25 - "str_cmp"
+Cohesion: 0.04
+Nodes (145): show_board(), bprintf(), do_entrances(), do_auction(), do_chat(), do_commune(), do_gossip(), do_impchat() (+137 more)
 
 ### Community 26 - "item.py"
-Cohesion: 0.02
-Nodes (85): parse_auction(), parse_chat(), parse_description(), parse_imp(), parse_notereply(), parse_plan(), parse_quote(), parse_wcalc() (+77 more)
+Cohesion: 0.01
+Nodes (107): _apply_average(), resistance_check(), parse_auction(), parse_chat(), parse_description(), parse_imp(), parse_notereply(), parse_plan() (+99 more)
 
 ### Community 27 - "cloak.py"
 Cohesion: 0.02
 Nodes (131): Cloak, ApollosToga, BeadedRobe, BearSkin, BechamelHide, BlackCloakLinedInPurple, BlackCloakLinedInPurpleTEST, BlackHoodedCloak (+123 more)
 
 ### Community 28 - "Model"
-Cohesion: 0.01
-Nodes (72): Cache, Entry, KillCount, Proficiency, Bread, AuctionSale, CharacterClassAbilitySpec, CharacterClassSkillSpec (+64 more)
-
-### Community 29 - "castle_python.py"
-Cohesion: 0.01
-Nodes (85): AcidMonster, Amazon, Aphrodite, Apollo_13789, Ares, Assassin_13713, Athena, BraveWarrior (+77 more)
-
-### Community 30 - "oldportbeach.py"
 Cohesion: 0.02
-Nodes (67): AlbinoOctopus, AngelFish, BallPlayingChild, BallPlayingKid, Barracuda, BlueFish, BrownBat, CrawlingCrab (+59 more)
+Nodes (47): Cache, Entry, ItemSetAbility, PlayerTimes, RemortBonus, KillCount, Proficiency, AuctionSale (+39 more)
+
+### Community 29 - "symtab.c"
+Cohesion: 0.15
+Nodes (32): check_arith_op(), check_array_access(), check_assignment(), check_func_call(), check_record_access(), check_relop(), check_symbol(), error() (+24 more)
+
+### Community 30 - "midgardmuseum.py"
+Cohesion: 0.01
+Nodes (114): AdultTourist, AngryWargTrainer, AnimatedSkeleton_41034, Archer_41051, BachelorSkexie, BeautifulMistress, BigRedBeholder, BloodRaptor (+106 more)
 
 ### Community 31 - "towersorcery.py"
 Cohesion: 0.01
-Nodes (73): AdamantiteGolem, AgedWizard, AnimatedGhoul, AnimatedSkeleton_1550, AnimatedZombie, BattleMistress, BlackCat_1558, BlackRobedApprentice (+65 more)
+Nodes (74): AdamantiteGolem, AgedWizard, AnimatedGhoul, AnimatedSkeleton_1550, AnimatedZombie, BattleMistress, BlackCat_1558, BlackRobedApprentice (+66 more)
 
 ### Community 32 - "body_armor.py"
-Cohesion: 0.03
-Nodes (142): BodyArmor, AdamantiumBreastplate, AdamantiumChainHalterTop, AncientBlackBreastplate, AncientForgedSteelBreastPlate, AncientForgedSteelHauberk, ArmorOfSockets, BaggyWhiteShirt (+134 more)
+Cohesion: 0.01
+Nodes (199): BodyArmor, AdamantiumBreastplate, AdamantiumChainHalterTop, AncientBlackBreastplate, AncientForgedSteelBreastPlate, AncientForgedSteelHauberk, AnuranBandedPlatemail, ArcaneIncineratorSRobe (+191 more)
 
 ### Community 33 - "names.py"
 Cohesion: 0.01
-Nodes (119): command(), how_many(), two_arguments(), parse_potion_add(), parse_potion_make(), _builder(), parse_time(), parse_weather() (+111 more)
+Nodes (183): command(), register(), Command, execute(), find_command(), interpret(), may_run(), run() (+175 more)
 
 ### Community 34 - "bracer.py"
 Cohesion: 0.04
 Nodes (90): Bracer, AncientForgedSteelBattleBand, AncientForgedSteelWristband, BandOfBlackDragonScales, BandOfDarkFaith, BandOfSinfulDeeds, BhaldorSGoldenCirclet, BlackAndGoldBracelet (+82 more)
 
 ### Community 35 - "dagger.py"
-Cohesion: 0.02
-Nodes (96): Dagger, Dart, Arrow, AuorSDaggerOfArcaneMastery, BarbedBlade, BarbedDagger, BattlemastersDirk, BluntGoblinMadeDagger (+88 more)
+Cohesion: 0.03
+Nodes (97): Dagger, Dart, Arrow, AuorSDaggerOfArcaneMastery, BarbedBlade, BarbedDagger, BattlemastersDirk, BluntGoblinMadeDagger (+89 more)
 
 ### Community 36 - "connection_data"
 Cohesion: 0.05
-Nodes (134): process_negotiation(), create_entry(), connection_data, acct, buf, char_in_buf, char_list, character (+126 more)
+Nodes (133): process_negotiation(), create_entry(), connection_data, acct, buf, char_in_buf, char_list, character (+125 more)
 
-### Community 37 - "Zone/parser.c"
-Cohesion: 0.12
-Nodes (31): add_int_list(), create_int_list(), dup_int_list(), free_command_list(), free_intlist(), free_limit_list(), free_load_list(), free_mob_list() (+23 more)
+### Community 37 - "castle_python.py"
+Cohesion: 0.01
+Nodes (85): AcidMonster, Amazon, Aphrodite, Apollo_13789, Ares, Assassin_13713, Athena, BraveWarrior (+77 more)
+
+### Community 38 - "oldportbeach.py"
+Cohesion: 0.02
+Nodes (67): AlbinoOctopus, AngelFish, BallPlayingChild, BallPlayingKid, Barracuda, BlueFish, BrownBat, CrawlingCrab (+59 more)
 
 ### Community 39 - "Dimensions"
 Cohesion: 0.05
-Nodes (108): SocketGem, SpellGem, Amethyst, BalgorSLostChickenSkull, BlackBoldBlackOCyanBoldKyberCrystalO, BlueBoldBlueOCyanBoldKyberCrystalO, ClericSGem, CorruptBrainstem (+100 more)
+Nodes (107): SocketGem, Amethyst, BalgorSLostChickenSkull, BlackBoldBlackOCyanBoldKyberCrystalO, BlueBoldBlueOCyanBoldKyberCrystalO, ClericSGem, CorruptBrainstem, CraftedGem (+99 more)
 
-### Community 40 - "items/other.py"
+### Community 40 - "Other"
+Cohesion: 0.03
+Nodes (66): Other, BarOfSoap, BlackJournal, BlackMarbleRing, BlackOnyxStone, BlueThorelOfAgatar, CoreOfTheStormreaver, CouponGoodForThreeObjectRenames (+58 more)
+
+### Community 41 - "act"
 Cohesion: 0.02
-Nodes (76): Ace, Alpha0, BaetylusOfMetal, BeatenUpCaveFisherSkull, BlackMarbleRing, BlackOnyxStone, BloodyClaw, Cog (+68 more)
-
-### Community 41 - "sendf"
-Cohesion: 0.01
-Nodes (390): do_potion_add(), bountyhunter_death(), bountyhunter_master(), bountyhunter_victory(), special_mob_mail(), do_offset(), do_purge(), do_rload() (+382 more)
+Nodes (393): is_ignoring_char(), do_potion_add(), do_potion_make(), auc_instructions(), auc_list(), Auctioneer(), clean_auc(), do_auc() (+385 more)
 
 ### Community 42 - "boots.py"
 Cohesion: 0.04
 Nodes (104): Boots, AncientMithrilBoots, BlackDragonscaleBoots, BootsOfAFury, BootsOfAFury_2250, BootsOfArcanePower, BootsOfElvenkind, BootsOfFlowingThought (+96 more)
 
-### Community 43 - "handler.c"
-Cohesion: 0.03
-Nodes (103): calc_average_weapon_damage(), calc_damage_reduction_rating(), calc_weapon_rating(), do_examine(), identify_new(), append_apex_point_bonuses(), get_ability_cooldowns(), get_active_setbonuses() (+95 more)
-
-### Community 44 - "handler.c"
+### Community 43 - "midgard_tunnels.py"
 Cohesion: 0.02
-Nodes (243): do_potion_make(), identify_recipie(), auc_instructions(), auc_list(), Auctioneer(), clean_auc(), do_auc(), formatedBidString() (+235 more)
+Nodes (52): Badger_203, BlackDragon, BlinkDog_232, BlueDragon, BoringBeetle, Bugbear_221, CarniverousApe, Cow_206 (+44 more)
 
-### Community 45 - "Container"
+### Community 44 - "treasure.py"
+Cohesion: 0.04
+Nodes (88): Treasure, ArrowForDianaSBow, AshStick, AshStick_2177, BaetylusOfStone, BalsaStick, BalsaStick_2181, BarOfGold (+80 more)
+
+### Community 45 - "Dimensions"
 Cohesion: 0.04
 Nodes (95): Container, ArturianSFestiveStocking, ArturianSFestiveStocking_114102, ArturianSFestiveStocking_114103, ArturianSFestiveStocking_114104, ArturianSFestiveStocking_114105, Bag, BagOfCuriosities (+87 more)
 
@@ -1163,9 +1228,9 @@ Nodes (95): Container, ArturianSFestiveStocking, ArturianSFestiveStocking_114102
 Cohesion: 0.18
 Nodes (11): Audio, AlcanzarPlushie, DorfSBeerPoweredGyrocopticContraption, LohrPlushie, MahakalaPlushie, MoguePlushie, OnikumaPlushie, PercivalPlushie (+3 more)
 
-### Community 47 - "treasure.py"
-Cohesion: 0.04
-Nodes (88): Treasure, ArrowForDianaSBow, AshStick, AshStick_2177, BaetylusOfStone, BalsaStick, BalsaStick_2181, BarOfGold (+80 more)
+### Community 47 - "deadly_exhibit.py"
+Cohesion: 0.03
+Nodes (36): Alligator, Asp, BabyCrocodile, BabyLlama, BabyPigmyBrontosaurus, BengalTiger, BigGorilla, BlackBear (+28 more)
 
 ### Community 48 - "leggings.py"
 Cohesion: 0.04
@@ -1175,21 +1240,21 @@ Nodes (96): Leggings, AdamantiumLeggingsOfTheUnderdark, AdamantiumScaleSkirt, Ba
 Cohesion: 0.04
 Nodes (87): Light, AlcanzarFaceJackOLantern, ArturianFaceJackOLantern, AuorSSparklingOrb, AzureOculus, BeaconOfDesire, BlackOrb, BlackStaffOfAncientMagic (+79 more)
 
-### Community 50 - "limits.c"
-Cohesion: 0.07
-Nodes (62): clan_flags(), do_clan_evict(), do_clan_invite(), do_clan_join(), do_clan_leave(), do_clan_list(), do_clan_reject(), do_clan_say() (+54 more)
+### Community 50 - "sendf"
+Cohesion: 0.01
+Nodes (307): acct_name_to_path(), add_ignore(), ch_acct(), ch_acct_actual(), char_account_valid(), clear_acct(), delete_account(), free_acct() (+299 more)
 
-### Community 51 - "yuanti.py"
-Cohesion: 0.04
-Nodes (54): AdolescentYuanTi, AdolescentYuanTi_114018, AdolescentYuanTi_114019, AdolescentYuanTi_114020, AdvisorMemnon, AmbassadorKrishna, ArchPriestessAlliss, ArchPriestessSarrish (+46 more)
+### Community 51 - "rabbit_warren.py"
+Cohesion: 0.03
+Nodes (32): BabyShadowDragon, Beholder, BlackEnfan_528, Bodyguard_503, Capitalist, DarkKnight, DarkLord, DrowCommoner (+24 more)
 
 ### Community 52 - "sleeves.py"
 Cohesion: 0.04
 Nodes (87): Sleeves, AncientForgedSteelArmbands, ArmGuardsOfTheColonel, BalgorSSpikyPauldron, BattleMarredTemperedVambraces, BattlemastersArmguards, BlackElvenchainSleeves, BlackKnightSArmguards (+79 more)
 
-### Community 53 - "ContainerFlag"
-Cohesion: 0.04
-Nodes (54): Backpack, Backpack_18223, Backpack_3636, BatteredDesk, BlueFrogHead, Box, BrownRefrigerator, ClenchedSkeletalFist (+46 more)
+### Community 53 - "test_zones.py"
+Cohesion: 0.06
+Nodes (22): Rat, StockSpec, ZoneLimit, _kind_named(), StockRule, test_a_builder_keeps_rats_here(), of(), rule() (+14 more)
 
 ### Community 54 - "gloves.py"
 Cohesion: 0.05
@@ -1200,16 +1265,20 @@ Cohesion: 0.02
 Nodes (128): Potion, AncientDwarvenPotion, AquamarinePotionOfMinorRefresh, AzurePotion, BabybluePotionOfFly, BlackFlask, BlackPotion, BlackPotion_5210 (+120 more)
 
 ### Community 56 - "DamageType"
-Cohesion: 0.06
-Nodes (67): AncientDwarvenBattlesword, BlackLongswordOfTheUnderworld, BlackLongswordOfTheUnderworld_2190, BlueHeronMarkedBlade, CrystalSword, Darkfire, DethSUselessStick, DirtySword (+59 more)
+Cohesion: 0.04
+Nodes (66): AncientDwarvenBattlesword, BlackLongswordOfTheUnderworld, BlackLongswordOfTheUnderworld_2190, BlueHeronMarkedBlade, CrystalSword, Darkfire, DethSUselessStick, DirtySword (+58 more)
 
-### Community 58 - "Connection"
+### Community 57 - "u32"
+Cohesion: 0.03
+Nodes (58): affected_pulse_cooldown, bitvector, cooldown_expire, next, type, hate_list_entry, delete, hatred (+50 more)
+
+### Community 58 - "spell_entry"
 Cohesion: 0.05
-Nodes (9): Account, Connection, Game, _dollars(), Login, _parse_name(), main(), Server (+1 more)
+Nodes (40): affected_type, bitvector, duration, location, modifier, next, type, old_obj_affected_type (+32 more)
 
 ### Community 59 - "Drink"
 Cohesion: 0.07
-Nodes (78): DrinkContainer, Barrel_18204, Barrel_21127, Barrel_21128, Barrel_3000, BarrelOfBeer, BarrelOfSeaWater, BeerBarrel (+70 more)
+Nodes (79): DrinkContainer, Barrel_18204, Barrel_21127, Barrel_21128, Barrel_3000, BarrelOfBeer, BarrelOfSeaWater, BeerBarrel (+71 more)
 
 ### Community 60 - "shield.py"
 Cohesion: 0.05
@@ -1217,23 +1286,27 @@ Nodes (79): Shield, AegisOfFortrum, AncientBlackShield, AncientForgedSteelShield
 
 ### Community 61 - "Player"
 Cohesion: 0.01
-Nodes (15): _kind_default_text(), Player, count(), limited_lines(), name(), named_lines(), done(), save_room() (+7 more)
+Nodes (15): _kind_default_text(), Player, done(), save_room(), set_description(), set_extra(), set_name(), listing() (+7 more)
 
 ### Community 62 - "warhammer.py"
 Cohesion: 0.13
 Nodes (16): Bludgeon, Quarterstaff, Warhammer, BlackSplinteredRoyalWarhammer, BurntAndBlackenedWarhammer, Gnaddlefus, Hammer_6504, HammerOfJustice (+8 more)
 
-### Community 64 - ".score"
-Cohesion: 0.02
-Nodes (4): exp_text(), rp(), graf(), kills()
+### Community 63 - "Character"
+Cohesion: 0.01
+Nodes (6): Character, rp(), act(), tell_three(), graf(), kills()
+
+### Community 65 - "time"
+Cohesion: 0.03
+Nodes (189): bountyhunter(), bountyhunter_master(), do_at(), do_foreach(), do_form(), do_goto(), purge_one_room(), do_shout() (+181 more)
 
 ### Community 66 - "shortsword.py"
 Cohesion: 0.05
 Nodes (52): Anchlachel, Angrist, ArchonsSword, BanditsShortSword, BrokenBlackBroadswordOfTheUndeadPlane, BrokenThighBone, DarkIronSword, DwarvenSteelShortSword (+44 more)
 
-### Community 67 - "re"
-Cohesion: 0.11
-Nodes (21): body(), data_table(), entry(), _fragments(), _is_prototype(), main(), present(), python_text() (+13 more)
+### Community 67 - "classes.py"
+Cohesion: 0.31
+Nodes (8): convert_classes(), _exact(), _first_int(), _ints(), _new_class(), _stat_dict(), _table_row(), read_text()
 
 ### Community 68 - "belt.py"
 Cohesion: 0.06
@@ -1247,21 +1320,21 @@ Nodes (50): Trinket, AendriartaSHastyHammer, AodhanSStopwatch, ApolloSManlyBeaut
 Cohesion: 0.20
 Nodes (13): Boat, Canoe, FoamWaterboard, LargeSkiff, Raft, Rowboat, SeashellRing, SmallBuoy (+5 more)
 
-### Community 71 - "shop_data"
-Cohesion: 0.08
-Nodes (24): shop_data, do_not_buy, in_room, index, keeper, message_buy, message_sell, missing_cash1 (+16 more)
+### Community 71 - "hauntedmansion.py"
+Cohesion: 0.03
+Nodes (31): BlackBaron, BoneDevil, BoneGuardian_67023, Byrn, Cambion, Cerne, CrippledBoy, DemonLord (+23 more)
 
 ### Community 72 - "oedit.c"
 Cohesion: 0.10
 Nodes (54): medit_prompt(), pre_DESCRIPTION(), pre_DONE(), pre_SHORT(), state_DESCRIPTION(), state_NAME(), state_SHORT(), bit_vector() (+46 more)
 
-### Community 73 - "Character"
+### Community 73 - ".tell"
 Cohesion: 0.01
-Nodes (13): Character, matches(), search(), inside(), written(), pair(), put(), single() (+5 more)
+Nodes (13): matches(), search(), written(), pair(), put(), single(), _condition_number(), eligible() (+5 more)
 
 ### Community 74 - "polearm.py"
-Cohesion: 0.08
-Nodes (28): Glaive, Pike, Scythe, Trident, AwlPike, AwlPike_18217, CastleForgedPike, FarmerPitchfork (+20 more)
+Cohesion: 0.07
+Nodes (33): Glaive, Javelin, Pike, Polearm, Scythe, Trident, AshenJavelin, AwlPike (+25 more)
 
 ### Community 75 - "trash.py"
 Cohesion: 0.05
@@ -1283,17 +1356,17 @@ Nodes (41): Club, Blackjack, Chessboard, Clubba, DirtyPan, DragonboneClub, Dwarv
 Cohesion: 0.24
 Nodes (18): parse_bearform(), parse_bearslam(), parse_boomform(), parse_catform(), parse_dice(), parse_disarm(), parse_doorbash(), parse_fish() (+10 more)
 
-### Community 80 - "axe.py"
-Cohesion: 0.15
-Nodes (13): Axe, Battleaxe, Pickaxe, Anchor, ClayPickaxe, GoldenPickaxe, HeavyAxe, LargeAxe (+5 more)
+### Community 80 - "ExtraDescription"
+Cohesion: 0.04
+Nodes (55): Backpack, Backpack_18223, Backpack_3636, BatteredDesk, BlueFrogHead, Box, BrownRefrigerator, ClenchedSkeletalFist (+47 more)
 
 ### Community 81 - "tranparse.py"
 Cohesion: 0.09
-Nodes (29): F, find_field(), arg_subst(), repl(), atof(), atoi(), balanced(), Context (+21 more)
+Nodes (28): F, find_field(), arg_subst(), atof(), atoi(), balanced(), Context, convert() (+20 more)
 
-### Community 82 - "Object.c"
-Cohesion: 0.08
-Nodes (63): Calloc(), Free(), MallocDebug(), Realloc(), vlog(), adjustArrayCapacity(), appendObject(), ArrayAppendObject() (+55 more)
+### Community 82 - "Integer"
+Cohesion: 0.10
+Nodes (33): Calloc(), Free(), MallocDebug(), Realloc(), vlog(), availableHashSlotForKey(), CreateRange(), DataAppendBytes() (+25 more)
 
 ### Community 83 - "BoardFlag"
 Cohesion: 0.08
@@ -1301,23 +1374,23 @@ Nodes (36): Board, BulletinBoard, BulletinBoard_10030, BulletinBoard_10033, Bull
 
 ### Community 84 - "players.py"
 Cohesion: 0.05
-Nodes (47): attack_name(), attack_type(), _ext_bits(), read_saved_mob(), f(), setf(), wear(), read_saved_room() (+39 more)
+Nodes (46): attack_name(), attack_type(), _ext_bits(), read_saved_mob(), f(), setf(), wear(), _apply_loop() (+38 more)
 
 ### Community 85 - "speech.py"
 Cohesion: 0.22
 Nodes (14): parse_ask(), parse_beep(), parse_channel(), parse_cls(), parse_emote(), parse_gossip(), parse_gsay(), parse_reply() (+6 more)
 
-### Community 86 - "TrapEffect"
-Cohesion: 0.09
-Nodes (28): Claw, Claymore, Trap, Catclaw, ClawsOfMist, ClawsOfTheMinotaurGod, Crabclaw, CrowSFoot (+20 more)
+### Community 86 - "WeaponClass"
+Cohesion: 0.04
+Nodes (58): Axe, Battleaxe, Claw, Claymore, Crossbow, Longbow, Pickaxe, Trap (+50 more)
 
 ### Community 87 - "s32"
 Cohesion: 0.02
-Nodes (88): apex_level_data, armor_penetration, charisma, constitution, damroll, dexterity, hitpoints, hitroll (+80 more)
+Nodes (85): dimension_info, height, length, width, item_set_bonus, apply, bonus_level, pulse_apply (+77 more)
 
 ### Community 89 - "s16"
 Cohesion: 0.04
-Nodes (46): char_skill_data, learned, skill_number, char_spell_data, learned, spell_number, dex_app_type, defensive (+38 more)
+Nodes (57): char_skill_data, learned, skill_number, char_spell_data, learned, spell_number, con_app_type, hitp (+49 more)
 
 ### Community 90 - "worn.py"
 Cohesion: 0.08
@@ -1327,9 +1400,9 @@ Nodes (47): Worn, AdamantiumRingInsetWithRubies, ArtistsSmock, BeadedNecklace, B
 Cohesion: 0.07
 Nodes (35): Mace, AtephyonTheDisruptor, BarbedMace, BloodstainedMace, Bonebreaker, Bonecruncher, BrittleMace, CastleForgedClericSMace (+27 more)
 
-### Community 92 - "WeaponClass"
-Cohesion: 0.13
-Nodes (12): Crossbow, Longbow, Arquebus, DianaSGreatBow, SilverCrossbow, StrongMahoganyBow, Note_1000, Note_93083 (+4 more)
+### Community 92 - "things.py"
+Cohesion: 0.07
+Nodes (25): how_many(), _consents(), _container_named(), drop_all(), drop_items(), empty_container(), _find_several(), give_items() (+17 more)
 
 ### Community 93 - "AMPL/scanner.c"
 Cohesion: 0.09
@@ -1339,17 +1412,17 @@ Nodes (30): if(), input(), yy_create_buffer(), yy_delete_buffer(), yy_fatal_erro
 Cohesion: 0.31
 Nodes (7): parse_equipment(), parse_examine(), parse_exits(), parse_inventory(), parse_look(), parse_read(), parse_scan()
 
-### Community 95 - "symtab.c"
-Cohesion: 0.15
-Nodes (32): check_arith_op(), check_array_access(), check_assignment(), check_func_call(), check_record_access(), check_relop(), check_symbol(), error() (+24 more)
+### Community 96 - "limits.c"
+Cohesion: 0.05
+Nodes (77): append_apex_point_bonuses(), do_score(), GainLevel(), gain_energy(), reset_and_apply_inate_resist_bits(), update_char_objects(), update_object(), advance_level() (+69 more)
 
-### Community 97 - "Zone/scanner.c"
-Cohesion: 0.09
-Nodes (29): main(), yywrap(), if(), input(), yy_create_buffer(), yy_delete_buffer(), yy_flush_buffer(), yy_get_next_buffer() (+21 more)
+### Community 97 - "Zone/parser.c"
+Cohesion: 0.12
+Nodes (31): add_int_list(), create_int_list(), dup_int_list(), free_command_list(), free_intlist(), free_limit_list(), free_load_list(), free_mob_list() (+23 more)
 
 ### Community 98 - "item_t"
-Cohesion: 0.04
-Nodes (46): 4. rooms.py, 6. All the other types, 8. Git housekeeping, 9. Later in the session (continued after the first commit round), Session transcript, 2026-09-27: parsers, JSONL extraction, graphify, State at end of session, Game Engine Loop Documentation, Getting the game running (+38 more)
+Cohesion: 0.06
+Nodes (35): 6. All the other types, item_t, ITEM_ARMOR, ITEM_AUDIO, ITEM_BOARD, ITEM_BOAT, ITEM_BOOK, ITEM_COMPONENT (+27 more)
 
 ### Community 99 - "quarterstaff.py"
 Cohesion: 0.08
@@ -1360,8 +1433,8 @@ Cohesion: 0.08
 Nodes (38): attempt_server_restart(), check_running_instance(), clear_files_before_restart(), countdown(), get_current_attempt(), handle_max_retries_exceeded(), handle_process(), handle_running_instance() (+30 more)
 
 ### Community 101 - "tran_ruby.c"
-Cohesion: 0.21
-Nodes (17): arg_subst(), CountSubBlocks(), error(), get_arg(), insert(), macro_expand(), main(), parse_block() (+9 more)
+Cohesion: 0.17
+Nodes (20): ArrayFree(), ArrayFreeSubobjects(), ArrayWriteToFile(), HashFree(), HashFreeSubobjects(), HashWriteToFile(), SetFree(), SetFreeSubobjects() (+12 more)
 
 ### Community 103 - "spear.py"
 Cohesion: 0.08
@@ -1371,21 +1444,21 @@ Nodes (27): Spear, BlackIronSpear, BlessedSpear, FourProngedFishSpear, GoblinMad
 Cohesion: 0.21
 Nodes (22): parse_afflictions(), parse_apexlist(), parse_attribute(), parse_commands(), parse_cwho(), parse_info(), parse_iwho(), parse_levels() (+14 more)
 
-### Community 105 - "act"
-Cohesion: 0.11
-Nodes (3): eligible(), act(), test_act_fills_names_pronouns_and_you()
+### Community 105 - "insidedarkhornhill.py"
+Cohesion: 0.03
+Nodes (28): Antoinettenamatadon, AtalanticTheSahuaginHighSekkite, CaveDirth, DeathSlaad, GreySlaad, HumanPrisoner, Lizardman_107013, LizardmanGuard_107015 (+20 more)
 
-### Community 106 - "index_mem"
+### Community 106 - "racial_info"
 Cohesion: 0.06
-Nodes (38): cleanout_room(), nuke_mob_db_entry(), nuke_obj_db_entry(), nuke_room_db_entry(), fread_string(), set_boot_clean(), mob_by_name(), load_messages() (+30 more)
+Nodes (32): racial_info, abbrev, adj, form, hate, height, immune, intrinsic (+24 more)
 
 ### Community 107 - "acct_data"
 Cohesion: 0.05
 Nodes (39): can_roll(), is_ignoring_acct(), acct_data, account, char_list, email_address, flags, granted (+31 more)
 
-### Community 108 - "StockRule"
-Cohesion: 0.13
-Nodes (5): _is_mob_kind(), _kind_default(), _kind_named(), StockRule, _world_full()
+### Community 108 - "index_mem"
+Cohesion: 0.06
+Nodes (48): board(), board_display_msg(), board_remove_msg(), board_reply_msg(), BoardFileName(), FindBoard(), InitABoard(), load_board() (+40 more)
 
 ### Community 109 - "clan.py"
 Cohesion: 0.40
@@ -1397,7 +1470,7 @@ Nodes (31): Broadsword, AncientBlackBlade, AncientBrownBlade, AncientSword, Blac
 
 ### Community 111 - "knife.py"
 Cohesion: 0.04
-Nodes (59): Knife, BasiliskStrike, BloodstainedCeremonialKnife, BloodyGoreKnife, CruelGoblinMadeKnife, Crysknife, DarkIronWarfan, DragonHoundTooth (+51 more)
+Nodes (58): Knife, BasiliskStrike, BloodstainedCeremonialKnife, BloodyGoreKnife, CruelGoblinMadeKnife, Crysknife, DarkIronWarfan, DragonHoundTooth (+50 more)
 
 ### Community 112 - "package.json"
 Cohesion: 0.09
@@ -1405,11 +1478,11 @@ Nodes (29): dependencies, react@^18.3.1, react-dom@^18.3.1, react-router-dom@^6.
 
 ### Community 113 - "scroll.py"
 Cohesion: 0.09
-Nodes (30): Scroll, AncientIllustratedParchment, BoundScroll, BoundScroll_1560, EncryptedScroll, FireballScroll, FlamingParchment, FloweredScroll (+22 more)
+Nodes (29): Scroll, AncientIllustratedParchment, BoundScroll, BoundScroll_1560, EncryptedScroll, FireballScroll, FlamingParchment, FloweredScroll (+21 more)
 
-### Community 114 - "context.py"
-Cohesion: 0.06
-Nodes (12): register(), Command, interpret(), log_action(), may_run(), run(), split_line(), engine() (+4 more)
+### Community 114 - ".display_name"
+Cohesion: 0.03
+Nodes (4): fill(), exp_text(), here(), _load()
 
 ### Community 115 - "class_entry"
 Cohesion: 0.05
@@ -1419,17 +1492,17 @@ Nodes (37): class_entry, abbrev, alignment, base, build, class_name, decrease, e
 Cohesion: 0.10
 Nodes (31): Hammer, BlackKnightSHammer, CommandantsWarhammer, DarkIronHammer, Desmonator, DivineLight, DorfSSledgehammer, DwarvenHammer (+23 more)
 
-### Community 117 - "doors.py"
-Cohesion: 0.35
-Nodes (7): parse_close(), parse_crack(), parse_lock(), parse_open(), parse_pick(), parse_unlock(), _target()
+### Community 117 - "Weather"
+Cohesion: 0.12
+Nodes (3): weather(), Weather, test_calendar_counts_from_the_beginning_of_time()
 
-### Community 118 - "test_connection.py"
+### Community 118 - "FakeStore"
 Cohesion: 0.05
-Nodes (42): pool(), parse_mail(), parse_write(), _stupid(), parse_abort(), parse_brief(), parse_compact(), parse_gold() (+34 more)
+Nodes (14): _Classes, _Coll, fake_store(), FakeStore, _Meta, scene(), test_a_hard_stroke_damages_what_is_worn(), make_hero() (+6 more)
 
-### Community 119 - "audio.py"
-Cohesion: 0.18
-Nodes (9): BuntaPlushie, CountessPlushie, FionnPlushie, KhensuPlushie, MilliePlushie, PhantomPlushie, SladePlushie, TonnPlushie (+1 more)
+### Community 119 - "shop_data"
+Cohesion: 0.08
+Nodes (24): shop_data, do_not_buy, in_room, index, keeper, message_buy, message_sell, missing_cash1 (+16 more)
 
 ### Community 120 - "api_server.py"
 Cohesion: 0.08
@@ -1451,9 +1524,9 @@ Nodes (31): Wand, BlackAndMeltedWand, BottleOfRedishOintment, CanOfMosquitoRepel
 Cohesion: 0.11
 Nodes (26): Bastard, Abolleth, BattlemastersGreatsword, BlackBladedBastardSword, BlackReaver, BoneSword, DwarvenSteelBastardSword, FlamingGreatsword (+18 more)
 
-### Community 125 - "cli.py"
-Cohesion: 0.12
-Nodes (11): ident(), main(), canonical_records(), canonicalize(), default_players_src(), default_world_dir(), main(), rooms_main() (+3 more)
+### Community 125 - "ExtraDescription"
+Cohesion: 0.04
+Nodes (45): DwarvenSteelAxe, TemperedSteelAxe, BerkStuffie, BlackWaspQueenStuffie, BookOfFairyTales, BrackenredStuffie, CelestaSFestivePillow, CommemorativePuffCup (+37 more)
 
 ### Community 126 - "handaxe.py"
 Cohesion: 0.11
@@ -1476,84 +1549,84 @@ Cohesion: 0.11
 Nodes (20): Wings, ChaosDragonWings, FlamingPennon, LargePairOfWaspWings, OldWeatherWornBlackShroud, PairOfAbyssalWings, PairOfTestWings, PairOfWaspWings (+12 more)
 
 ### Community 131 - "Parser"
-Cohesion: 0.26
-Nodes (4): convert_zones(), Parser, Tok, tokenize()
+Cohesion: 0.22
+Nodes (6): repl(), ConvertError, convert_zones(), Parser, Tok, tokenize()
 
-### Community 132 - "AMPL/parser.c"
-Cohesion: 0.13
-Nodes (9): main(), save_prog(), yy_reduce_print(), yy_symbol_print(), yy_symbol_value_print(), yystrlen(), yysyntax_error(), yytnamerr() (+1 more)
+### Community 132 - "Array"
+Cohesion: 0.17
+Nodes (20): adjustArrayCapacity(), appendObject(), ArrayAppendObject(), ArrayCreate(), ArrayCreateCopy(), ArrayCreateWithCapacityAndCallbacks(), ArrayCreateWithCapacty(), ArrayDescription() (+12 more)
 
-### Community 133 - "Purge/utl1.c"
-Cohesion: 0.12
-Nodes (22): main(), main(), should_delete(), find_skill(), find_spell(), finish_obj(), free_char(), free_obj() (+14 more)
+### Community 133 - "settings.py"
+Cohesion: 0.20
+Nodes (14): parse_abort(), parse_brief(), parse_compact(), parse_gold(), parse_group(), parse_hi(), parse_ignore(), parse_makeleader() (+6 more)
 
 ### Community 135 - "Proc.c"
-Cohesion: 0.17
-Nodes (17): proc_effect_BuffCharisma(), proc_effect_BuffConstitution(), proc_effect_BuffDexerity(), proc_effect_BuffIntelligence(), proc_effect_BuffLuck(), proc_effect_BuffStrength(), proc_effect_BuffWisdom(), proc_effect_DamageHP() (+9 more)
+Cohesion: 0.18
+Nodes (16): proc_effect_BuffCharisma(), proc_effect_BuffConstitution(), proc_effect_BuffDexerity(), proc_effect_BuffIntelligence(), proc_effect_BuffLuck(), proc_effect_BuffStrength(), proc_effect_BuffWisdom(), proc_effect_DamageHP() (+8 more)
 
 ### Community 136 - "scimitar.py"
 Cohesion: 0.13
 Nodes (18): Scimitar, AdamantiumScimitar, BiteOfTheArachnid, BrilliantScimitarOfTheYuanTi, CurvedScimitar, CurvedScimitar_1519, CurvedSilverXiphos, DazzlingScimitarOfTheYuanTi (+10 more)
 
-### Community 137 - "rapier.py"
-Cohesion: 0.17
-Nodes (16): Rapier, BloodstainedRapier, CastleForgedRapier, DarkBlackRapier, DwarvenSteelRapier, Fireblade, JewelEncrustedTrident, KriegSSmashstick (+8 more)
+### Community 137 - "thaumlorefortress.py"
+Cohesion: 0.04
+Nodes (27): Aasimar, Agathion, CaptainForbesGoodwill, Deva, Deva_4211, EmileeStarsoulTheKnightCommanderOfThaumlore, FaustasTheGuildmasterSFamiliar, FortrusTheProtector (+19 more)
 
 ### Community 138 - "movement.py"
 Cohesion: 0.22
 Nodes (11): parse_enter(), parse_flee(), parse_follow(), parse_go(), parse_leave(), parse_pray(), parse_rest(), parse_sit() (+3 more)
 
-### Community 139 - "spell_entry"
-Cohesion: 0.05
-Nodes (40): affected_type, bitvector, duration, location, modifier, next, type, old_obj_affected_type (+32 more)
+### Community 139 - "objdb.c"
+Cohesion: 0.06
+Nodes (65): DamageAllStuff(), DamagedByAttack(), DamageOneItem(), DamageStuff(), FindVictim(), MakeScrap(), SpellNoScrap(), apply_stats (+57 more)
 
-### Community 141 - "whip.py"
+### Community 141 - "extras.py"
 Cohesion: 0.14
-Nodes (18): Whip, FiveHeadedSnakeWhip, FlamingWhip, FlamingWhip_16620, FlamingWhip_16751, FourHeadedSnakeWhip, LargeTentacle, LongLinkOfChain (+10 more)
+Nodes (25): convert_type(), _c_string_table(), convert_applies(), convert_boards(), convert_commands(), convert_help(), convert_limited(), convert_lockers() (+17 more)
 
-### Community 142 - "Exit"
-Cohesion: 0.04
-Nodes (6): CodedFlag, validate(), ExitFlag, Exit, KnockSpell, test_dispel_invisibility_locate_and_knock()
+### Community 142 - "characters.py"
+Cohesion: 0.01
+Nodes (137): Canonical JSONL, Identity, MongoDB store, Persisted things the extractor covers beyond the world files, pr-be: the Perilous Realms back end, Account, _char_condition(), how_much_longer() (+129 more)
 
 ### Community 143 - "Schema.c"
 Cohesion: 0.30
 Nodes (12): CreateOrInitWithSchema(), FieldWithIdentifier(), FieldWithName(), InitWithSchema(), ReadWithSchema(), SchemaAddressOfField(), SchemaAddressOfFieldNamed(), SchemaPrintObject() (+4 more)
 
-### Community 144 - "halberd.py"
-Cohesion: 0.22
-Nodes (13): Halberd, Bardiche, Bardiche_18218, BecDeCorbin, BillGuisarme, BillGuisearm, BlackHalberd, ChampionsHalberd (+5 more)
+### Community 144 - "char_stats_data"
+Cohesion: 0.13
+Nodes (14): char_stats_data, charisma, constitution, dexterity, intelligence, luck, strength, wisdom (+6 more)
 
-### Community 145 - "VnumList"
-Cohesion: 0.14
-Nodes (7): VnumList, S, SOfCups, SOfMirrors, SOfPentacles, SOfSwords, SOfWands
+### Community 145 - "Hash"
+Cohesion: 0.19
+Nodes (14): ArrayCopyInto(), ArrayInitFromFile(), ArrayReadFromFile(), callbacksForKind(), HashCopyInto(), HashCreateCopy(), HashInitFromFile(), HashReadFromFile() (+6 more)
 
 ### Community 146 - "Save/utl1.c"
 Cohesion: 0.24
 Nodes (10): main(), find_skill(), find_spell(), free_char(), free_obj(), get_skill(), get_spell(), log() (+2 more)
 
-### Community 147 - "remort_options"
+### Community 147 - "tran_file"
+Cohesion: 0.19
+Nodes (12): CountSubBlocks(), error(), get_arg(), insert(), process_array(), process_block(), ReadBlock(), resolve_room() (+4 more)
+
+### Community 148 - "goblinkingdom.py"
+Cohesion: 0.04
+Nodes (23): Apep, BugbearChieftain, BugbearWarrior, CaveTroll_7110, CaveTroll_7111, CaveTrollLeader, Dutz, GoblinArcher (+15 more)
+
+### Community 149 - "Purge/utl1.c"
+Cohesion: 0.12
+Nodes (22): main(), main(), should_delete(), find_skill(), find_spell(), finish_obj(), free_char(), free_obj() (+14 more)
+
+### Community 151 - "castlemistamere.py"
+Cohesion: 0.05
+Nodes (20): Bandit_19209, BanditLeader, Berk, BigAngryRedThing, Boni, Bubo, CrabSpider, Drutt (+12 more)
+
+### Community 152 - "rapier.py"
 Cohesion: 0.17
-Nodes (12): remort_options, ability_flag, apex_cost, description, enabled, incrementBy, maxUpgrade, maxValue (+4 more)
+Nodes (16): Rapier, BloodstainedRapier, CastleForgedRapier, DarkBlackRapier, DwarvenSteelRapier, Fireblade, JewelEncrustedTrident, KriegSSmashstick (+8 more)
 
-### Community 148 - "extras.py"
-Cohesion: 0.13
-Nodes (25): convert_type(), _c_string_table(), convert_applies(), convert_boards(), convert_commands(), convert_help(), convert_limited(), convert_lockers() (+17 more)
-
-### Community 149 - "item_set_ability"
-Cohesion: 0.18
-Nodes (11): item_set_ability, ability, bonus_level, cooldown_expire, item_set, last_use_time, last_ws_time, modifier (+3 more)
-
-### Community 150 - "zone.py"
-Cohesion: 0.40
-Nodes (7): parse_zboot(), parse_zbreset(), parse_zfile(), parse_zlimit(), parse_zlist(), parse_zpurge(), parse_zreset()
-
-### Community 152 - "parse_block"
-Cohesion: 0.17
-Nodes (14): ArrayWriteToFile(), HashSetValueForKey(), HashWriteToFile(), SetCreateWithCapacity(), SetWriteToFile(), dump_options(), string_lookup(), parse_block() (+6 more)
-
-### Community 153 - "obj2.py"
-Cohesion: 0.42
-Nodes (6): parse_drink(), parse_eat(), parse_fill(), parse_pour(), parse_sip(), parse_taste()
+### Community 153 - "city_graveyard.py"
+Cohesion: 0.05
+Nodes (19): AccursedPriest, AnimatedSkeleton, CoffinMaker, Cremator, Embalmer, FoulSmellingWight, Gravecrawler, GraveyardCaretaker (+11 more)
 
 ### Community 154 - "restart_pr_server.sh"
 Cohesion: 0.29
@@ -1563,13 +1636,13 @@ Nodes (17): attempt_server_restart(), check_running_instance(), clear_files_befo
 Cohesion: 0.11
 Nodes (18): liquid_t, LIQ_ALE, LIQ_BEER, LIQ_BLOOD, LIQ_COFFE, LIQ_COKE, LIQ_DARKALE, LIQ_FIREBRT (+10 more)
 
-### Community 156 - "command"
-Cohesion: 0.36
-Nodes (6): parse_consider(), parse_kills(), parse_proficiencies(), parse_score(), parse_skills(), parse_spells()
+### Community 156 - "strip.c"
+Cohesion: 0.70
+Nodes (3): main(), parse_and_emit_function(), strip_file()
 
-### Community 157 - "util.c"
-Cohesion: 0.31
-Nodes (8): scanner_init(), symtab_open(), Malloc(), names_find(), names_find_or_add(), names_grow(), names_insert(), Realloc()
+### Community 157 - "Engine"
+Cohesion: 0.04
+Nodes (30): Clock, Scheduled, use_engine(), use_weather(), Engine, loop(), update(), test_cancel_on_wheel_and_far() (+22 more)
 
 ### Community 158 - "us_debt.sh"
 Cohesion: 0.26
@@ -1579,63 +1652,47 @@ Nodes (16): check_db_file(), check_deps(), Cleanup(), format_number_m2_money(), 
 Cohesion: 0.28
 Nodes (14): parse_aggr(), parse_aid(), parse_away(), parse_berserk(), parse_consent(), parse_hitall(), parse_map(), parse_priority() (+6 more)
 
-### Community 160 - "SectorMapStrings"
-Cohesion: 0.12
-Nodes (17): SectorMapStrings, dark_color, detail_color, door_color, doors, exit_color, exits, fill_color (+9 more)
+### Community 160 - "pre_NEW_ACCNT"
+Cohesion: 0.40
+Nodes (6): address_in_list(), allow_desc(), new_connection(), hello_new_conn(), pre_LOGIN(), pre_NEW_ACCNT()
 
-### Community 161 - "submit.c"
-Cohesion: 0.36
-Nodes (8): begins_with(), strn_cmp(), dump_file(), extract_from(), file_to_file(), main(), to_lower(), valid_type()
+### Community 161 - "AMPL/parser.c"
+Cohesion: 0.13
+Nodes (9): main(), save_prog(), yy_reduce_print(), yy_symbol_print(), yy_symbol_value_print(), yystrlen(), yysyntax_error(), yytnamerr() (+1 more)
 
 ### Community 162 - "Room"
-Cohesion: 0.02
-Nodes (42): _trap_teleport(), held(), RoomFlag, _character(), Room, gone(), go(), FireballSpell (+34 more)
+Cohesion: 0.03
+Nodes (34): Bread, _character(), Room, make_store(), rows(), seed(), store(), test_a_constructed_object_is_in_the_cache_as_new_and_reaches_the_database_at_commit() (+26 more)
 
 ### Community 163 - "battleaxe.py"
 Cohesion: 0.17
 Nodes (14): BattleAxe, BattleAxe_3091, Battleaxe_46, BloodStainedBattleaxe, CorruptedBattleaxe, Deathbringer, FlamingTwoHandedBattleAxe, GreatAxe (+6 more)
 
-### Community 164 - "s8"
-Cohesion: 0.08
-Nodes (25): char_stats_data, charisma, constitution, dexterity, intelligence, luck, strength, wisdom (+17 more)
-
-### Community 165 - "missile.py"
-Cohesion: 0.25
-Nodes (3): CelestialMedalOfValour, ShortBow, SmallRock
-
-### Community 166 - "Save/memory.c"
-Cohesion: 0.38
-Nodes (4): is_string(), malloc_dump(), mallocx(), reallocx()
-
-### Community 167 - "Range"
-Cohesion: 0.36
-Nodes (9): CreateRange(), DataReplaceBytesInRange(), DataResetBytesInRange(), EqualRanges(), IntersectRange(), LocationInRange(), MaxRange(), RangeInRange() (+1 more)
+### Community 164 - "dwarven_kingdom.py"
+Cohesion: 0.05
+Nodes (18): BarrackSGuard, Dwarf, DwarfInWaiting, DwarvenDoctor, DwarvenGuard, DwarvenMineLeader, DwarvenMineworker, DwarvenPeon (+10 more)
 
 ### Community 168 - "commands/other.py"
 Cohesion: 0.24
 Nodes (18): parse_bug(), parse_camp(), parse_deafen(), parse_donate(), parse_guard(), parse_hide(), parse_idea(), parse_massdie() (+10 more)
 
-### Community 169 - "mock_char_data"
-Cohesion: 0.40
-Nodes (5): mock_char_data, ac, dam, hp, thaco
+### Community 170 - "find_path"
+Cohesion: 0.20
+Nodes (14): iqnode, next, x, iqueue, head, tail, create_iqueue(), destroy_iqueue() (+6 more)
 
-### Community 170 - "tree_node"
-Cohesion: 0.40
-Nodes (5): tree_node, left, name, right, value
-
-### Community 171 - "wizard.c"
-Cohesion: 0.03
-Nodes (131): 2. Runtime structures, 7. Players and accounts, acct_name_to_path(), add_ignore(), ch_acct(), ch_acct_actual(), char_account_valid(), clear_acct() (+123 more)
+### Community 171 - "util.c"
+Cohesion: 0.31
+Nodes (8): scanner_init(), symtab_open(), Malloc(), names_find(), names_find_or_add(), names_grow(), names_insert(), Realloc()
 
 ### Community 173 - "babble_stuff"
 Cohesion: 0.22
 Nodes (9): babble_list, babbles, length, name, babble_stuff, flags, prob, s (+1 more)
 
-### Community 174 - "dump_block"
-Cohesion: 0.43
-Nodes (4): dump_as_ruby(), dump_block(), dump_list(), field_type()
+### Community 174 - "easterndesert.py"
+Cohesion: 0.05
+Nodes (18): BrassDragon, CoralSnake, DarkDwarf, Dervish, Dervish_5001, Dracolich, Drider, Dustdigger (+10 more)
 
-### Community 175 - "json"
+### Community 175 - "check_bin.py"
 Cohesion: 0.24
 Nodes (3): main(), read_vnums(), Reader
 
@@ -1646,10 +1703,6 @@ Nodes (7): index_data, abs_max_exist, full_name, name, number, pos, vnum
 ### Community 178 - "Session notes, 2026-09-24 / 25: rebuild, Trident removal, housekeeping"
 Cohesion: 0.25
 Nodes (7): Dead code noted, left alone, Left for `pr`, Ops fixes, Rebuild, Repo housekeeping (commits b7bffd4, a7ae330, 433dfcc), Session notes, 2026-09-24 / 25: rebuild, Trident removal, housekeeping, Trident removal (commit a7ae330)
-
-### Community 179 - "int_queue"
-Cohesion: 0.40
-Nodes (5): int_queue, data, head, size, tail
 
 ### Community 180 - "pr_functions.sh"
 Cohesion: 0.38
@@ -1663,101 +1716,125 @@ Nodes (5): Dev loop, Docker later, Pieces, Room marker, Web front end for Perilo
 Cohesion: 0.33
 Nodes (5): Canonical shape, Checking against the compiled binaries, How it works, Output conventions, py-json: Perilous Realms world sources to JSONL
 
-### Community 184 - "help_index_element"
-Cohesion: 0.50
-Nodes (4): help_index_element, keyword, min_level, pos
-
 ### Community 185 - "Session Transcript (2026-09-18/19)"
 Cohesion: 0.40
 Nodes (5): makefile.linux, Player Database, PR3 Server, pr-world/compile, Session Transcript (2026-09-18/19)
-
-### Community 186 - "kills_table"
-Cohesion: 0.50
-Nodes (4): kills_table, entry, num, value
-
-### Community 187 - "msg_type"
-Cohesion: 0.50
-Nodes (4): msg_type, attacker_msg, room_msg, victim_msg
-
-### Community 188 - ".echo"
-Cohesion: 0.01
-Nodes (5): disgust(), here(), only_argument(), _load(), RoomTeleport
 
 ### Community 190 - "Perilous Realms — Future Architecture"
 Cohesion: 0.50
 Nodes (4): Property Graph Data Model, Perilous Realms — Future Architecture, Global View (Single Writer), HTMX Web Interface
 
-### Community 191 - "u32"
-Cohesion: 0.04
-Nodes (47): affected_pulse_cooldown, bitvector, cooldown_expire, next, type, hate_list_entry, delete, hatred (+39 more)
-
 ### Community 192 - "check_and_restart_pr_server.sh"
 Cohesion: 0.83
 Nodes (3): check_lock_file(), check_server_online(), check_and_restart_pr_server.sh script
 
-### Community 193 - "strip.c"
-Cohesion: 0.70
-Nodes (3): main(), parse_and_emit_function(), strip_file()
+### Community 195 - "special_prog_mobs.py"
+Cohesion: 0.06
+Nodes (17): Bountyhunter, Bountyhunter_10202, Bountyhunter_10203, Bountyhunter_10204, Bountyhunter_10205, Bountyhunter_10206, Bountyhunter_10207, Bountyhunter_10208 (+9 more)
 
-### Community 194 - "port_rec"
-Cohesion: 0.50
-Nodes (4): port_rec, fd, next, port
+### Community 200 - "agatars_keep.py"
+Cohesion: 0.07
+Nodes (14): AbbotOfAgatar, ClericFromAgatarSOrder, DarkGuardian, DeepDarkness, DullDarkness, GreenSlime, GuardianWarrior, HauntedSoul (+6 more)
 
-### Community 195 - "txt_q"
-Cohesion: 0.67
-Nodes (3): txt_q, head, tail
+### Community 203 - "jildons_fields.py"
+Cohesion: 0.08
+Nodes (12): DraftHorse, ElderFarmer, FamilyDog, FarmerBoy, FarmerDaughter, FarmerFather, FarmlandBovine, FatLookingPig (+4 more)
 
-### Community 197 - "sys"
-Cohesion: 0.09
-Nodes (21): pr-be Object Cache, pr-be Classes, pr-be Combat, pr-be Spells, pr-be Store, default_source(), main(), find_class() (+13 more)
+### Community 206 - "midgard_trail.py"
+Cohesion: 0.08
+Nodes (12): BlueDragonborneNoble, BlueDragonborneSoldier, BrownDragonborneNoble, BrownDragonborneSoldier, DarkMan, DragonborneNobleLeader_50, Prophet_60, RedDragonborneNoble (+4 more)
 
-### Community 218 - "pen.py"
+### Community 207 - "cfunc.py"
+Cohesion: 0.11
+Nodes (21): body(), data_table(), entry(), _fragments(), _is_prototype(), main(), present(), python_text() (+13 more)
+
+### Community 208 - "whip.py"
+Cohesion: 0.14
+Nodes (18): Whip, FiveHeadedSnakeWhip, FlamingWhip, FlamingWhip_16620, FlamingWhip_16751, FourHeadedSnakeWhip, LargeTentacle, LongLinkOfChain (+10 more)
+
+### Community 209 - "apex_level_data"
+Cohesion: 0.10
+Nodes (21): apex_level_data, armor_penetration, charisma, constitution, damroll, dexterity, hitpoints, hitroll (+13 more)
+
+### Community 210 - "halberd.py"
 Cohesion: 0.22
-Nodes (5): FeatherQuill, GoldenFeatherQuill, Pen_1001, Pen_93082, Quill
+Nodes (13): Halberd, Bardiche, Bardiche_18218, BecDeCorbin, BillGuisarme, BillGuisearm, BlackHalberd, ChampionsHalberd (+5 more)
+
+### Community 212 - "Save/memory.c"
+Cohesion: 0.38
+Nodes (4): is_string(), malloc_dump(), mallocx(), reallocx()
+
+### Community 213 - "tree_node"
+Cohesion: 0.40
+Nodes (5): tree_node, left, name, right, value
+
+### Community 217 - "zone.py"
+Cohesion: 0.40
+Nodes (7): parse_zboot(), parse_zbreset(), parse_zfile(), parse_zlimit(), parse_zlist(), parse_zpurge(), parse_zreset()
+
+### Community 218 - "obj2.py"
+Cohesion: 0.42
+Nodes (6): parse_drink(), parse_eat(), parse_fill(), parse_pour(), parse_sip(), parse_taste()
 
 ### Community 219 - "message_type"
 Cohesion: 0.29
 Nodes (7): message_type, die_msg, god_msg, hit_msg, miss_msg, next, sanctuary_msg
 
-### Community 284 - "ExtraDescription"
-Cohesion: 0.02
-Nodes (65): BaKnightOfCups, BarOfSoap, Bench, BindingsOfTheStormreaver, BirdsOfAmnos, BrassPlaque_41039, BrassPlaque_41040, BrassPlaque_41054 (+57 more)
+### Community 221 - "mock_char_data"
+Cohesion: 0.40
+Nodes (5): mock_char_data, ac, dam, hp, thaco
 
-### Community 459 - "NeatlySignedEnchantedGuestBook"
-Cohesion: 0.20
-Nodes (3): GoblinMedicinePouch, NeatlySignedEnchantedGuestBook, OneOfTheHeadsOfAHydra
+### Community 223 - "audio.py"
+Cohesion: 0.18
+Nodes (9): BuntaPlushie, CountessPlushie, FionnPlushie, KhensuPlushie, MilliePlushie, PhantomPlushie, SladePlushie, TonnPlushie (+1 more)
 
-### Community 465 - "BlackOnyxRingARENA"
-Cohesion: 0.11
-Nodes (5): BlackOnyxRingARENA, CrystalRingARENA, IronRing, SilverWeddingRingWithAHeartShapedDiamond, TitaniumRing_16730
+### Community 226 - "kills_table"
+Cohesion: 0.50
+Nodes (4): kills_table, entry, num, value
 
-### Community 571 - "test_obj2_commands.py"
-Cohesion: 0.53
-Nodes (5): JugOfWine, WaterBarrel, hungry(), test_drink_and_sip(), test_fill_and_pour()
+### Community 251 - "search_data"
+Cohesion: 0.18
+Nodes (11): search_data, find, n_finds, nothing, ransacked, search_find, item, max (+3 more)
 
-### Community 934 - "Other"
-Cohesion: 0.02
-Nodes (79): Other, BlackJournal, BlackTulip, BluePotionRaisesIntelligenceOnePoint, BlueThorelOfAgatar, BlueTulip, Brace, BrokenDragonTurtleScale (+71 more)
+### Community 255 - "pr-be Classes"
+Cohesion: 0.33
+Nodes (6): pr-be Object Cache, pr-be Classes, pr-be Combat, pr-be Spells, pr-be Store, world2jsonl
+
+### Community 258 - "cli.py"
+Cohesion: 0.08
+Nodes (17): ident(), main(), default_source(), main(), find_class(), _line(), main(), members() (+9 more)
+
+### Community 260 - "._browse"
+Cohesion: 0.33
+Nodes (4): count(), limited_lines(), name(), named_lines()
+
+### Community 262 - "Perilous Realms — pr-stuff"
+Cohesion: 0.25
+Nodes (6): Game Engine Loop Documentation, Getting the game running, Layout, Other scripts, Perilous Realms — pr-stuff, Perilous Realms — Project State and Handoff
+
+### Community 934 - "items/other.py"
+Cohesion: 0.03
+Nodes (65): BaetylusOfMetal, BeatenUpCaveFisherSkull, Bench, BindingsOfTheStormreaver, BirdsOfAmnos, BlackTulip, BloodyClaw, BlueTulip (+57 more)
 
 ## Knowledge Gaps
 - **965 isolated node(s):** `pr-be`, `py-pr`, `py-json`, `ITEM_UNKNOWN`, `ITEM_LIGHT` (+960 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5579 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **746 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5593 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **808 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Dice` connect `Dice` to `BodyPartDefense`, `sabre.py`, `wings.py`, `BodyPartDefense`, `execute`, `spells.py`, `WearFlag`, `scimitar.py`, `rapier.py`, `BodyPartDefense`, `RaceName`, `whip.py`, `food.py`, `halberd.py`, `Material`, `necklace.py`, `ObjectFlag`, `Rarity`, `midgardmuseum.py`, `abyss.py`, `item.py`, `cloak.py`, `Model`, `castle_python.py`, `oldportbeach.py`, `towersorcery.py`, `body_armor.py`, `bracer.py`, `battleaxe.py`, `dagger.py`, `missile.py`, `Dimensions`, `items/other.py`, `boots.py`, `Container`, `treasure.py`, `leggings.py`, `light.py`, `yuanti.py`, `sleeves.py`, `gloves.py`, `potion.py`, `DamageType`, `Drink`, `shield.py`, `warhammer.py`, `shortsword.py`, `belt.py`, `trinket.py`, `boat.py`, `polearm.py`, `trash.py`, `Armor`, `club.py`, `axe.py`, `BoardFlag`, `TrapEffect`, `pen.py`, `mace.py`, `WeaponClass`, `worn.py`, `quarterstaff.py`, `spear.py`, `broadsword.py`, `knife.py`, `scroll.py`, `hammer.py`, `audio.py`, `flail.py`, `staff.py`, `wand.py`, `bastard.py`, `handaxe.py`?**
-  _High betweenness centrality (0.134) - this node is a cross-community bridge._
+- **Why does `Dice` connect `BodyPartDefense` to `BodyPartDefense`, `Dice`, `Sex`, `spells.py`, `WearFlag`, `RaceName`, `typing`, `food.py`, `Material`, `necklace.py`, `ObjectFlag`, `Rarity`, `ClassName`, `item.py`, `cloak.py`, `midgardmuseum.py`, `towersorcery.py`, `body_armor.py`, `names.py`, `bracer.py`, `dagger.py`, `castle_python.py`, `oldportbeach.py`, `Dimensions`, `boots.py`, `midgard_tunnels.py`, `treasure.py`, `Dimensions`, `deadly_exhibit.py`, `leggings.py`, `light.py`, `rabbit_warren.py`, `sleeves.py`, `test_zones.py`, `gloves.py`, `potion.py`, `DamageType`, `Drink`, `shield.py`, `warhammer.py`, `shortsword.py`, `belt.py`, `trinket.py`, `boat.py`, `hauntedmansion.py`, `polearm.py`, `trash.py`, `Armor`, `club.py`, `BoardFlag`, `WeaponClass`, `worn.py`, `mace.py`, `quarterstaff.py`, `spear.py`, `insidedarkhornhill.py`, `broadsword.py`, `knife.py`, `scroll.py`, `hammer.py`, `flail.py`, `staff.py`, `wand.py`, `bastard.py`, `ExtraDescription`, `handaxe.py`, `sabre.py`, `wings.py`, `scimitar.py`, `thaumlorefortress.py`, `characters.py`, `goblinkingdom.py`, `castlemistamere.py`, `rapier.py`, `city_graveyard.py`, `battleaxe.py`, `dwarven_kingdom.py`, `easterndesert.py`, `special_prog_mobs.py`, `agatars_keep.py`, `jildons_fields.py`, `midgard_trail.py`, `whip.py`, `halberd.py`, `audio.py`, `items/other.py`?**
+  _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Are the 4127 inferred relationships involving `Dice` (e.g. with `Weapon` and `Anchor`) actually correct?**
   _`Dice` has 4127 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `pr-be`, `py-pr`, `py-json` to the rest of the system?**
   _965 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `BodyPartDefense` be split into smaller, more focused modules?**
-  _Cohesion score 0.004404426780430327 - nodes in this community are weakly interconnected._
-- **Why does `Mob` connect `BodyPartDefense` to `Dice`, `BodyPartDefense`, `execute`, `spells.py`, `WearFlag`, `BodyPartDefense`, `Condition`, `RaceName`, `number`, `Exit`, `midgardmuseum.py`, `ObjectFlag`, `Rarity`, `abyss.py`, `characters.py`, `item.py`, `Model`, `castle_python.py`, `oldportbeach.py`, `towersorcery.py`, `names.py`, `Room`, `clock`, `Other`, `Dimensions`, `Container`, `light.py`, `yuanti.py`, `Zone`, `.echo`, `.tell`, `.score`, `Character`, `Armor`, `act`, `StockRule`, `test_connection.py`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
+  _Cohesion score 0.0069849391606222316 - nodes in this community are weakly interconnected._
+- **Why does `Mob` connect `BodyPartDefense` to `Dice`, `Sex`, `spells.py`, `WearFlag`, `BodyPartDefense`, `Effect`, `RaceName`, `.fade_shield`, `number`, `characters.py`, `typing`, `thaumlorefortress.py`, `necklace.py`, `Rarity`, `goblinkingdom.py`, `ClassName`, `castlemistamere.py`, `city_graveyard.py`, `item.py`, `Model`, `midgardmuseum.py`, `towersorcery.py`, `names.py`, `Room`, `dwarven_kingdom.py`, `castle_python.py`, `.on_attacked`, `oldportbeach.py`, `Other`, `midgard_tunnels.py`, `Dimensions`, `easterndesert.py`, `deadly_exhibit.py`, `light.py`, `rabbit_warren.py`, `test_zones.py`, `clock`, `Character`, `.rank`, `special_prog_mobs.py`, `hauntedmansion.py`, `agatars_keep.py`, `.tell`, `jildons_fields.py`, `Armor`, `midgard_trail.py`, `Zone`, `insidedarkhornhill.py`, `.display_name`, `FakeStore`?**
+  _High betweenness centrality (0.121) - this node is a cross-community bridge._
 - **Are the 3614 inferred relationships involving `Material` (e.g. with `CorpseSlice` and `Item`) actually correct?**
   _`Material` has 3614 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Dice` be split into smaller, more focused modules?**
-  _Cohesion score 0.004236765250298219 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.007459704808253222 - nodes in this community are weakly interconnected._
