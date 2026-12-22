@@ -2842,6 +2842,18 @@ docs/tasks.org; this entry collects the run.
 - zone.c (7): done, 189 tests pass. The listings print StockRules
   per room in place of the C command-list syntax; zreset/zbreset run
   Zone.restock; zpurge clears rooms through Room.purge.
+- wizard.c engine side (2026-12-21 evening): shutdown and reboot end
+  the server loop (exit 0 to restart, 1 to stay down) with the C's
+  reboot countdown; snoop mirroring and unsnoop on the connection;
+  maxplayers via allow_connection; command counts, times and the nlog.c
+  action log in command.run. pr-be no longer reads live/lib at all: a
+  single Game record (pr_be/game.py) holds the texts, termcap, the
+  wizlocked / no-new / always_sites host lists, the trashcan patterns
+  and max_players, edited by the wizard commands; bugs, ideas and typos
+  are Report records; no_rent is a field on the Item kind. The loaded
+  db's Game was filled from live/lib by tools/load_game.py (motd, news,
+  help, prompts, five terminal types). 222 tests pass. Stand-ins left
+  are listed in pr-be/docs/tasks.org.
 - wizard.c (71 commands: account, adelete, advance, grant/agrant,
   revoke/arevoke, arena, as/asimm, aset, atell, chaos, clean, comment,
   data, debug, disable/enable, echo, file, fine, force, goodies,
@@ -2856,11 +2868,13 @@ docs/tasks.org; this entry collects the run.
   (advance, iremort). The connection moved from Player to Character so
   switch/return/as work on a mob body. Engine-side hooks (shutdown,
   reboot, snoop mirroring, lock lists at login, command stats) are
-  flags/attributes set but not yet read; every gap is in
-  pr-be/docs/tasks.org.
-- builder.c (offset, goto, at, mat, form, entrances, foreach, purge,
-  rload, rsave, tsave): done; Room.form, Mob.extract, Item.extract added.
-  Area-file commands are stand-ins (see tasks.org).
+  flags/attributes set but not yet read (closed the same evening, see
+  the entry above); every gap is in pr-be/docs/tasks.org.
+- builder.c (offset, goto, at, mat, form, entrances, foreach, purge):
+  done; Room.form, Mob.extract, Item.extract added. rload, rsave and
+  tsave are deliberately not ported: the store is the world, redit saves
+  as it edits, restarts are for code only, so there is no file cycle to
+  save into or reload from (decided 2026-12-21, tasks.org builder.c).
 - stat.c (rstat, stat, mstat, pstat, astat, whois): done; the four dumps
   are Player methods reading the objects' own accessors.
 - cast, prompt, insult, moveto, string, exec (the one-command files):
