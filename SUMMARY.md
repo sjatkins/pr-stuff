@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-23 (pr-be: shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-23 (pr-be: the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2786,6 +2786,42 @@ spell_armor`), the rest of the cast docstring becomes
 have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
+
+### The game loop's leftovers (2026-12-23, pr-be, uncommitted)
+
+Second parity item. Everything tasks.org listed under "Left from
+ev_update_player" and the loop's periodic work is in; the details are in
+docs/tasks.org (the Game loop section) and travel.org.
+
+The one design choice: item decay. The C armed an update event on every
+object as it loaded and walked them all every tick. Items here live in
+one Mongo collection per kind (2,632 of them hold instances), so a tick
+over everything is out; instead an item that has anything to count
+(`Item.decays()`: phase-out, biodegradable armour, corpse) keeps its own
+event on the clock, armed at construction (`model_post_init`) or at
+startup (`Engine.arm_decay`, from the server: the Corpse collection
+whole, the few kinds that can carry a timer), and re-armed by each tick
+while there is still something to count. The event holds the item's id,
+so the cache wipe does not lose it. `make_corpse` now sets the C's
+timers, the mob vnum and `held_for`. Findings on the way: nothing in the
+Python ever set a timer or phase-out before this (corpses are the whole
+of decay today); no Armor kind is biodegradable; no mob kind has sounds
+(the four "sound" lines in world/MOB are prose), so `Mob.sounds` is an
+empty field for builders; the C's update_hates_and_fears ran for players
+only (IS_MOB is an NPC with a vnum) and players hold no hates here.
+
+Not ported: SaveZone's ten-second round-robin zone write. The cache
+commits whole at the save points (Sam's rule of 2026-12-22, the zone
+reset among them); a commit every ten seconds would wipe the cache as
+often. Noted in cache.org; Sam's call if a periodic commit is wanted.
+
+Engine: Ticks gains "zone_save" (10 s); `_zone_save` (UpdateStatus),
+`_audio` (MakeSound), `_modern_tic` (players; a mob's in its think),
+`_tick` (boot_idle_conn) are clock events like `_hour` and
+`_zone_minute`. `Engine.status_page` is the C's who-is-online HTML
+whole; `status_file` is None until configured. Tests: 10 in
+tests/test_loop_leftovers.py on the travel world with Rat, Bread,
+LeatherTrainingHelm, Torch_16039 and SomeDust_112119.
 
 ### Shops and guilds; the sector as gate and price (2026-12-23, pr-be, uncommitted)
 
