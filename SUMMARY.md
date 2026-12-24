@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-21 (pr-be: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-23 (pr-be: shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2786,6 +2786,61 @@ spell_armor`), the rest of the cast docstring becomes
 have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
+
+### Shops and guilds; the sector as gate and price (2026-12-23, pr-be, uncommitted)
+
+First of the parity systems, in Sam's order ("Everything missing for
+parity must be done. All of it."). shop.c and guild.c are whole.
+
+A Shop's keeper was a `kept_by` row pointing at the loading-time Mob
+prototype record, which no game object can follow (the keeper's
+`shop()` always found nothing). A keeper is a kind: every stocked
+instance of it keeps the shop. So the Shop now names the kind by class
+name in `keeper`, as a StockRule names kinds; `tools/migrate_shops.py`
+set it from the rows (63 shops, every one a Shopkeeper subclass, 0
+problems) and removed them. `Shop.kept_by_kind(kind)` (cached per
+class), `room()` (shop_in), `is_open(hour)`, `trades_in(item)`,
+`produces(kind)`; `item.kind_of_item` gives an Item's ItemKind for the
+shop's buy_type list.
+
+`Shopkeeper` (characters.py) is shop_keeper: `dress` hands a freshly
+stocked keeper one of each produced kind (`give_inventory`); in its
+shop's room `on_command` takes buy (`sell_to`), sell / value
+(`buy_from`), list (`list_wares`, the six charisma greetings), browse
+(`show_ware`), hit kill kick backstab steal aimed at it (`attacked_by`,
+the temper), use quaff cast recite ("No magic here - kid!"); `special()`
+idle away from the shop steps home or jumps there; fighting, it is a
+citizen. `Character.merchant_scaling` (1200/charisma, 40..300, 300 if
+stupid, 10000 for a charmed mob), `account_ok` and `transaction` (quest
+points for real_cost items), `Player.set_hunted` (cityguards 3060 and
+3069 take up the hunt), `Mob.citizen_fights` / `call_for_guard` /
+`fighter_fights` / `fighter_move` / `stand_up` (spec_mob.c citizen,
+utils.c CallForGuard, Fighter, FighterMove, StandUp). `Guildmaster` is
+GuildMaster: `raise_level` (gain) and `teach` (practice with a word;
+without one the existing `Player.practice` listing). Every C message is
+sent; the mxp links in list are not.
+
+The command layer gained the C's special() for SPEC_CMD:
+`command.claimed_by_special(issuer, word, argument)` runs in `interpret`
+after the gate and before the parser, asking every mob in the room
+`on_command` with the command's first name. `Player.not_here` still
+asks the same hook for the 21 words with no command of their own.
+
+The sector, after Sam asked what one is and why a missing cost should
+bar a move: the C refused by elimination (no cost for the means the
+mover had), with words that admit it ("I don't know why, but you can't
+go there... ask an immortal."). Now `Sector.bars(character)` is the
+gate (boat, flight, gills; the C's words unchanged) and
+`Sector.cost_for(character)` the price; `raw_move` asks both. Checked
+against the live sectors: Air and Astral want flight, Deep Water a boat
+or flight, the six submerged sectors gills.
+
+docs: travel.org (the gate), commands.org (the hook), tasks.org (shop
+and guild DONE; the stale per-file "left" lists removed). Tests:
+tests/test_shops_guild.py (8, on a hand-built bakery with Rudyard,
+Bread and DanishPastry, the Warrior class record from
+tests/data/classes_races.json), one more in test_travel.py; 252 pass.
+Uncommitted, with character creation and the class table.
 
 ### Overnight run: porting the remaining command files without stopping (2026-12-21 evening, pr-be, uncommitted)
 
