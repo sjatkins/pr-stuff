@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-23 (pr-be: the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-24 (pr-be: clan officer names and ranks, remove_junk; the auctioneer; boards as an item special, specials hook widened to items; porting rule reworded to one system at a time; the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2787,7 +2787,48 @@ have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
 
-### The game loop's leftovers (2026-12-23, pr-be, uncommitted)
+### Clan officers and the junk sweep (2026-12-24, pr-be, uncommitted)
+
+The tail of parity item 3. The Clan record now carries `clanmaster` and
+`deputy` (25 of 29 clans have them in the data; migrated into the db by
+tools/migrate_clan_officers.py), and `clan_rank` makes the named
+clanmaster the owner and the deputy an officer as clan.c did. The long
+TBD `Player.remove_junk` is real: reception.c's next_junk rule as
+`Item.first_junk`, over hands, back, warehouse and account warehouse
+(`Storage.warehouse_for`). Lockers and alchemy were already done
+(2026-12-21); no stubs found in them. Still open in this family: the
+bank room special and the reception (rent), which share rent_cost; they
+come as one clump next, before the mob specials. Tests:
+tests/test_clan_officers_and_junk.py (2); suite 269.
+
+### The auctioneer (2026-12-24, pr-be, uncommitted)
+
+Second clump of parity item 3. auction.c as `Auctioneer(Citizen)`, Vespa
+rebased onto it: give queues a sale, tell/say min and bid run it, the
+special calls the block and sells on the auction channel, coins given buy,
+the seller is paid nine tenths, a bidder is held at the door, list/help/
+stats answer a tell from anywhere. One `Auction` record per kind and room,
+written at the C's save points. Details in docs/tasks.org. Tests:
+tests/test_auction.py (2); suite 267.
+
+### Boards (2026-12-23, pr-be, uncommitted)
+
+First clump of parity item 3. board.c as a special on the Board item:
+`Board.on_command` claims look/read/remove/post/reply where a board is,
+and `command.claimed_by_special` now asks worn, carried and floor items
+as well as mobs, in the C's special() order. The flags gate with the C's
+words; post captures the message on the connection the way notes and
+mail do; every copy of a board kind shows the same posts (`BoardMessage.board`
+names the kind, as `Shop.keeper` does). No live posts existed to migrate.
+Details in docs/tasks.org. Tests: tests/test_boards.py (3); suite 265.
+
+Also this session: the porting rule in CLAUDE.md and pr-be/docs/porting.org
+is now "one system at a time": a semantically coherent clump of behaviour
+as the Python sees it, however many C files, with the doc entries written
+once per clump. Sam, 2026-12-23: the Python's organisation never mirrors
+the C's.
+
+### The game loop's leftovers (2026-12-23, pr-be, committed 3284b27)
 
 Second parity item. Everything tasks.org listed under "Left from
 ev_update_player" and the loop's periodic work is in; the details are in
