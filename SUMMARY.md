@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-24 (pr-be: the bank room special and the reception; clan officer names and ranks, remove_junk; the auctioneer; boards as an item special, specials hook widened to items; porting rule reworded to one system at a time; the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-28 (pr-be: the scripted bosses; the guards; the service mobs; the generic fight specials; the bank room special and the reception; clan officer names and ranks, remove_junk; the auctioneer; boards as an item special, specials hook widened to items; porting rule reworded to one system at a time; the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2787,7 +2787,61 @@ have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
 
-### The bank and the reception (2026-12-24, pr-be, uncommitted)
+### The scripted bosses (2026-12-28, pr-be, uncommitted)
+
+Fourth clump of spec_mob.c: the one-off boss scripts. Shared classes
+only where kinds share a script (FortrumBoss and its warchief, elder,
+priest and pyro-priest rows; TarinGuard); Zain, Maldraxion, Count
+Buntavic, Valek, Auruch, Rhesa and her websacks, the Death Slaad, Dorf,
+Morina, Auor, Grimlag, the king and god of Tarin and the crazy man are
+methods on their kinds. Mob gained the summoning and hunting helpers
+the C kept in utils.c (conjure_pals, banish_pals, SetHuntedBy,
+summon_and_attack_hatee) and the mob_proc scratch. Found and fixed: a
+second start_life on any character raised (pending is a property).
+Tests: tests/test_boss_specials.py (7); suite 295.
+
+### The guards (2026-12-28, pr-be, uncommitted)
+
+Third clump of spec_mob.c: CityGuard (IS_POLICE is now a class mark on
+the three Midgard guards), GateGuard with the nine gates as kind
+constants, ClanGuard, the Fortrum babblers, and the tower masters whose
+last death raises the Statue of Buntastein. Tests:
+tests/test_guard_specials.py (3); suite 288.
+
+### The service mobs (2026-12-28, pr-be, uncommitted)
+
+Second clump of spec_mob.c: the mobs a player does business with by
+command. Behaviour classes InsuranceSalesman, WeaponRepairer,
+ArmorRepairer, Upgrader, Locksmith, BuffSeller, CorpseSummoner,
+QuestTokenTaker, QuestShop and BountyHunter on Mob, 45 kinds rebased;
+the elf bunny and the two deliverers on their kinds; the storyteller
+reads StoryTeller records. Mobs can now set their own default position.
+
+Found: live has no StoryFiles directory, so the C disables Khull's
+storyteller at boot and the port has no story records to show; Keftab
+is compiled out. tests/test_creation.py's rolled-character test is
+flaky on its own (unseeded stat rolls; fails about one run in three
+regardless of these changes). Tests: tests/test_service_specials.py (7);
+suite 285.
+
+### The generic fight specials (2026-12-28, pr-be, uncommitted)
+
+First clump of spec_mob.c: the 29 C functions that are plain combat or
+idle behaviour, bound to 120 of the 254 mob vnums. Each is a behaviour
+class on Mob (Venomous, SpellSlinger, WarPriest, Breather, Regenerator,
+Babbler, StaringBeholder and the rest) that the bound kinds inherit
+alongside Monster or Citizen; a function bound to one vnum is a method
+on that kind (Puff, Kalas, BananaPeel, the Balor, Hansen, Kotaru, Wai,
+the medics, the jugglernaut). `Mob.mob_cast` is the specials' direct
+cast. The C's spell and breath tables are class constants.
+
+Found on the way: the C cleric never harms while unhurt (healperc
+arithmetic), the shadow's chill touch names the victim as caster, and
+the C's single function pointer per mob meant Zifnab was either a
+shopkeeper or a magic user, never both; here he is both. Tests:
+tests/test_fight_specials.py (7); suite 278.
+
+### The bank and the reception (2026-12-24, pr-be, committed c17ba44)
 
 The storage-and-rent clump. The bank is the first room special:
 `Room.special` names it, `Room.on_command` dispatches, and the specials
