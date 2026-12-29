@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-28 (pr-be: the scripted bosses; the guards; the service mobs; the generic fight specials; the bank room special and the reception; clan officer names and ranks, remove_junk; the auctioneer; boards as an item special, specials hook widened to items; porting rule reworded to one system at a time; the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-28 (pr-be: the room specials and the remort system, which close the special procedures; the object specials; the scripted bosses; the guards; the service mobs; the generic fight specials; the bank room special and the reception; clan officer names and ranks, remove_junk; the auctioneer; boards as an item special, specials hook widened to items; porting rule reworded to one system at a time; the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2787,7 +2787,46 @@ have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
 
-### The scripted bosses (2026-12-28, pr-be, uncommitted)
+### The room specials (2026-12-28, pr-be, uncommitted)
+
+spec_rooms.c beyond the bank ported, which closes the special procedures:
+eight `Room.special_<name>` methods picked by the room's `special` field
+(hospital, remort_altar, dump, bounce, pet_shop, pray_for_items,
+christmas_tree, mtg_entry), the 20 rooms marked in the database by
+tools/migrate_room_specials.py. The remort altar brought the remort
+system with it: `Player.remort_at_altar` (the first remort raises two
+stats to their caps, later ones one, 15,000,000 gold plus 2,000,000 per
+remort), `Player.remort` (the column of fire, the corpse, the mortal start
+room, the granting god), `Player.rebirth` shared with the immortal's
+`iremort` (which gains the max_move bonus the port had dropped), and the
+talents: pr_be/remort.py carries all 363 rows of constants.c
+remortAttributes as `RemortTalent` records, their ability requirements
+resolved once to Skill/Spell kind class names, with
+`Player.remort_options`, `buy_talent` (remort <talent> apex|qp|life),
+`may_buy_talent`, `purchase_talent`, `add_talent`. `Character.is_cleric`
+/ `is_mage` and `gossip_all` (act TO_GOSSIP) added. Spell components are
+not in the port, so reagent mastery needs only a caster with a spell; the
+dump's idle sweep waits for the next command here. Corrected a finding
+below: the C's world table is constants.c worldzone[], already in the port
+as `Spell.WORLDZONES`; `WorldCrystal.arrivals` now carries every world's
+arrival room. Tests: tests/test_room_specials.py (7).
+
+### The object specials (2026-12-28, pr-be, uncommitted)
+
+spec_obj.c ported. Shared behaviour is a class under Item that a kind
+derives from beside its type, as Monster sits under Mob: TouchTeleporter
+(destination is the Room's id, resolved once from the C's cost field by
+tools/migrate_object_specials.py), TouchGenerator (produces, a kind by
+class name), StatPotion, BottomlessDrink (a class mark replacing the
+rules.py vnum tuple), the Chaos power-ups and the Nexus crystals. The
+portal, the Staff of Mactans, the dispel scroll, the bakery oven and the
+kills potion are methods on their kinds. The dispatcher asks the specials
+before a social too (lick). Found: the C's world check (in_wrong_world)
+always passes, so a player is never turned back for the wrong world;
+recorded in tasks.org. Tests: tests/test_object_specials.py (5);
+suite 300.
+
+### The scripted bosses (2026-12-28, pr-be)
 
 Fourth clump of spec_mob.c: the one-off boss scripts. Shared classes
 only where kinds share a script (FortrumBoss and its warchief, elder,
