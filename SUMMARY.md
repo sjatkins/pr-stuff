@@ -2787,7 +2787,7 @@ have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
 
-### The law and the arena (2026-12-28, pr-be, uncommitted)
+### The law and the arena (2026-12-28, pr-be 89008c7)
 
 crime.c, offensive.c CORRUPT and the arena's running pieces ported as one
 clump; the arena and chaos commands, consent, the arena-only sweep and
@@ -2854,7 +2854,7 @@ decide on later, added to as clumps go):
   bug is fixed in the port and noted, not reproduced; the C itself stays
   as it is.
 
-### Breath and berserk on being hit (2026-12-29, pr-be, uncommitted)
+### Breath and berserk on being hit (2026-12-29, pr-be 89008c7)
 
 The last two open lines of tasks.org's Skills section, plus the closing
 of three stale ones (the druid forms, the stealth skills and track were
