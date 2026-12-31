@@ -1,6 +1,6 @@
 # Perilous Realms — Project State and Handoff
 
-**Last updated:** 2026-12-28 (pr-be: the room specials and the remort system, which close the special procedures; the object specials; the scripted bosses; the guards; the service mobs; the generic fight specials; the bank room special and the reception; clan officer names and ranks, remove_junk; the auctioneer; boards as an item special, specials hook widened to items; porting rule reworded to one system at a time; the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
+**Last updated:** 2026-12-29 (pr-be: breath for anyone and berserk on being hit, the stale Skills list closed, two old undefined names in characters.py fixed; 2026-12-28: the law and the arena (CORRUPT, crime.c found dead in the C and kept whole, arena deaths, the hourly arena monitor, PK_LOOT corpses; a running list of obfuscation-looking rules for Sam); the room specials and the remort system, which close the special procedures; the object specials; the scripted bosses; the guards; the service mobs; the generic fight specials; the bank room special and the reception; clan officer names and ranks, remove_junk; the auctioneer; boards as an item special, specials hook widened to items; porting rule reworded to one system at a time; the game loop's leftovers: item decay as per-item clock events (corpses rot and spill, phase-outs, biodegradable armour, lights burn out), idling (save, the void, arrest), the arena sweep, combo decay, fear decay, the rage/energy tic, the audio pulse, the idle-connection sweep and the status page; tests/test_loop_leftovers.py, 262 pass; shop.c and guild.c ported whole: `Shopkeeper` trades in its shop's room (buy sell value list browse, temper, "No magic here - kid!", goes home when idle), `Guildmaster` teaches (practice gain), the C's SPEC_CMD as `command.claimed_by_special` before any command is parsed; a Shop names its keeper kind by class (`Shop.keeper`, tools/migrate_shops.py, 63 shops); the sector asked as gate and price (`Sector.bars` / `cost_for`) instead of the C's refusal by a missing cost; tests/test_shops_guild.py, 252 pass; character creation: `new` at the login makes an account, the menu's C makes a character by the C's three methods (class, standard, rolling), `Player.create` and `Player.start` (do_start at the first entry), drafts on the connection so nothing is stored until the last answer, tests/test_creation.py; the store now imports every class module at connect and maps all 8,700 classes (the server had known 86 item kinds), classes register at definition; 2026-12-21: the cache is the world and `store.commit()` the only write, at the C's save points (quit, link loss, death, save, mail, passwd, zone reset, shutdown); objects enter the cache at construction, deletion is a cache state with a cascade through `propagate_delete`/`delete_if_unrelated`, per-object save gone; no recency list: the committing pulse wipes the cache whole at its end, clock events hold (id, method name), `abort` wipes discarding, players held by id in connection and engine; Passage and Door built: Passage (1-2 embedded Exit ends, `connects` two rooms) and Door (`door_of`, one state both ends) replace the Exit collection, db migrated by tools/migrate_passages.py (39,007 passages, 1,124 doors; old Exit collection kept until `--drop`); other.c and cmds3.c ported whole via tools/cfunc.py, tools/pysyms.py for names the graph skips, graphify Claude hooks installed in pr-stuff; 2026-12-19: zone resets as StockRule objects on rooms, the stock command, database migrated; 2026-12-18: the hourly update and mob turns, calendar and weather, commands fighting, speech, settings and groups, information; detritus search 2936b8e8 live on production)
 **Goal:** revive Perilous Realms (`pr3`) and package it as an installable
 Docker image for its maintainer, preserving the existing player base.
 
@@ -2787,7 +2787,99 @@ have a description; the 32 without are the castless table entries.
 tools/describe_spells.py wrote the 226 onto their SpellDefinition rows
 by number (targeted update_one; 14 spell rows have none). 110 pass.
 
-### The room specials (2026-12-28, pr-be, uncommitted)
+### The law and the arena (2026-12-28, pr-be, uncommitted)
+
+crime.c, offensive.c CORRUPT and the arena's running pieces ported as one
+clump; the arena and chaos commands, consent, the arena-only sweep and
+the police mark were in already. `Character.may_harm` is CORRUPT whole:
+pets ("That's X's pet.", a charmed one strikes only what its master
+fights), the 500-level rule ("You don't think attacking X would be a good
+idea."), the clan rules in the classic world (PK clan for clanmates, both
+clans open to killing others for strangers), the arena exempt.
+`find_criminal` / `note_crime` are crime.c whole: the blame rules, the
+police mobs' catch by kind (3060 three in ten, 3067 seven, 3069 four),
+"Ooops... you just got caught.", the shout, fifteen minutes of hatred,
+the guard called, and the fifteen-minute rent lockout that is the C's
+only criminal mark (`is_criminal`). **Finding: the law is dead code in
+the C.** find_criminal names only a player striking a player, and
+make_criminal refuses exactly that pair ("no crime for pvp"), so nothing
+past the gate ever ran in the live game. Kept gate and all for Sam to
+decide. The arena: `in_contest` (IN_CONTEST: a mortal in rooms 900..972),
+`sports_cast` ("SPORTS NEWS: ..." to all but PLR_NOSPORTS), the
+new-fight and "was defeated by" calls, `Character.arena_death` (fight.c
+dieWithXPPenalty's arena branches: a mob killed there is simply gone, a
+player is whisked to the mortal load room at 25 hp, restored when a
+contest is on), `Engine.arena_hour` (wizard.c arena_monitor: the hourly
+terms while open, the fields made unpeaceful at the start, winner takes
+the pot, the end game at five hours to go, the draw splits half the pot)
+scheduled by `chaos` through `Engine.start_arena`. `Corpse.consents` gains
+obj1.c's PK_LOOT rule ("Join a clan that can KILL players and you can
+loot :)"). Constants ARENA_START/ROOMS/ENDGAME_START/ENDGAME_ROOMS/TOT and
+MIN_CHOSEN_LEVEL_DIFF in rules.py. The arena test showed
+tests/test_loop_leftovers.py's corpse test depended on the random
+sequence (an aggressive rat could drive the hero off before the corpse
+dissolved); its rat is now peaceable. Tests: tests/test_law_and_arena.py
+(6); 313 pass. Pyright on characters.py is clean: two older undefined
+names fixed 2026-12-29 (`_LOCATION_SLOTS` is in model.py but the star
+import skips underscore names, so it is now imported by name; `Callable`
+was never imported from typing). The first was a live bug: loading a
+character record that still had the old `armor[]`/`stopping[]` arrays
+would have raised NameError.
+
+**Rules met so far that look like obfuscation rather than intent** (Sam,
+2026-12-28: "a lot of silly obfuscation and special case stuff"; a list to
+decide on later, added to as clumps go):
+
+- crime.c as a whole, per the finding above: a law that can never bite.
+- The criminal mark is the rent lockout timer (`rent_disable`), shared
+  with the arrest for vagrancy; find_criminal's "kludgey line" exempts a
+  victim whose own lockout was set within the last two seconds.
+- Guard catch odds hard-wired by mob vnum (3060/3067/3069) in crime.c.
+- No crime in world 2 (chaos), arenas only in world 0, clan PK rules only
+  in world 0: the worldzone table Sam has already set aside.
+- CORRUPT's 500-level rule stops a fight only until the lower one swings
+  back, so it gates the first blow and nothing else.
+- Arena-only items are swept on the hourly update as well as on every
+  move out of an arena room; the hourly sweep can only matter for a
+  teleport or a summons.
+- The arena's mazes are rebuilt from scratch at every chaos opening (the
+  port does this at the command; the C at one hour to go).
+- do_breath's bweapons[] is indexed from FIRST_BREATH_WEAPON (177, fire
+  breath) but the table begins with geyser, so a fire breath affect
+  breathes a geyser and every other breath the one before it; and its
+  mana test reads the cost before the row sets it, so any listed mob at
+  or below no mana only sputters. Not ported (Sam, 2026-12-29: "Do not
+  keep a C error like that"): the port breathes the affect's own spell
+  and tests the mana against the row's cost. Rule from here: a plain C
+  bug is fixed in the port and noted, not reproduced; the C itself stays
+  as it is.
+
+### Breath and berserk on being hit (2026-12-29, pr-be, uncommitted)
+
+The last two open lines of tasks.org's Skills section, plus the closing
+of three stale ones (the druid forms, the stealth skills and track were
+all ported with their commands on 2026-12-21). `Character.breath` is
+offensive.c do_breath whole: a breath spell's affect on the breather
+(spells 177..181) is breathed once and used up at no cost, else the
+kind's row of spec_mob.c breath_monsters (`Breather.BREATHS`) at its mana
+cost; the one named, else the opponent; `may_harm`, `note_crime`, then
+`breath_weapon` and two seconds' wait. `choose_victims` and
+`breath_weapon` moved from `Breather` up to `Character`, so a player
+with a breath affect, a switched immortal and the Breather's own
+SPEC_FIGHT all breathe through one path. The berserk piece of fight.c
+hit_landed is in `Character._hit_landed`: a barbarian target not raging
+or recovering, above sitting, whose d371 (plus up to ten for a blow over
+100) beats 370 less its remort and improved-berserk terms goes berserk
+for at least six seconds (the advanced talent scaling it), takes a combo
+point on the striker and 25 + remorts rage, with the C's two messages.
+Tests: tests/test_breath_and_berserk.py (3); 316 pass. Two tests made
+deterministic on the way: the breath test pins the bystander roll (a
+geyser aimed at a caught bystander killed the kitten before its own
+turn), and tests/test_creation.py's second character now pins its stat
+set as the first did (a rolled set may not allow class 14; it failed
+about one run in three on its own, before this clump).
+
+### The room specials (2026-12-28, pr-be 9a980b7)
 
 spec_rooms.c beyond the bank ported, which closes the special procedures:
 eight `Room.special_<name>` methods picked by the room's `special` field
@@ -2811,7 +2903,7 @@ below: the C's world table is constants.c worldzone[], already in the port
 as `Spell.WORLDZONES`; `WorldCrystal.arrivals` now carries every world's
 arrival room. Tests: tests/test_room_specials.py (7).
 
-### The object specials (2026-12-28, pr-be, uncommitted)
+### The object specials (2026-12-28, pr-be 9a980b7)
 
 spec_obj.c ported. Shared behaviour is a class under Item that a kind
 derives from beside its type, as Monster sits under Mob: TouchTeleporter
